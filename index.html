@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>skyctl.space: open-source astronomy apps and code</title>
+<meta name="claude:search" content="Home page of skyctl.space, a family of open-source astronomy apps: SkyCtl for the telescope, SunLapse for solar timelapses, SkyView for sky maps. Lists each app with its icon, a picture and a link, and then the reusable code components. Dark, warm landing page with serif headings; pointing at an app changes the large picture. A software project hub, roster or directory page.">
+<meta name="description" content="Open-source apps and code for people who photograph the sky: SkyCtl, SunLapse and SkyView.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0E0C0B">
+<link rel="icon" href="img/skyctl.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<style>
+.hub{display:grid}
+.say{display:grid;gap:18px;padding-top:28px;padding-bottom:36px}
+.hub h1{font-size:clamp(2.25rem,3.7vw,3.4rem)}
+.stage{display:none}
+.apps{list-style:none;border-bottom:1px solid var(--rule)}
+.apps li{border-top:1px solid var(--rule)}
+.apps a{display:grid;grid-template-columns:56px 1fr;gap:4px 18px;align-items:start;padding:22px 0 26px;text-decoration:none}
+.apps .icon{width:56px;height:56px;grid-row:span 2}
+.apps h2{font-size:1.75rem}
+.apps h2 svg{display:inline-block;width:.62em;height:.62em;margin-left:.3em;color:var(--cl);transition:transform .35s var(--out-quint),color .2s}
+.apps a:hover h2 svg,.apps a:focus-visible h2 svg{transform:translateX(5px);color:var(--ink)}
+.apps p{color:var(--mu);max-width:30em}
+.apps .own{grid-column:1/-1;width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:16px;border-radius:4px}
+
+@media (min-width:1000px) and (hover:hover){
+  .hub{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(860px,calc(100vh - 73px))}
+  .say{align-content:center;gap:18px;padding:20px 64px 36px max(40px,calc((100vw - 1200px)/2 + 40px));max-width:none;margin:0}
+  .apps{margin-top:10px}
+  .apps a{padding:18px 0 20px}
+  .apps .own{display:none}
+  .stage{display:block;position:relative;overflow:hidden;background:#000}
+  .stage figure{position:absolute;inset:0;visibility:hidden}
+  .stage figure.on{visibility:visible}
+  .stage img,.stage video{width:100%;height:100%;object-fit:cover}
+  .stage video{object-position:0 0}
+  .stage figcaption{position:absolute;inset:auto 0 0;padding:64px 28px 20px;background:linear-gradient(transparent,rgba(14,12,11,.88));color:#E9DFD4}
+}
+
+.parts{background:var(--band)}
+.parts .lead{margin:16px 0 40px}
+.parts table{width:100%;border-collapse:collapse}
+.parts th,.parts td{padding:17px 24px 17px 0;text-align:left;vertical-align:baseline;border-top:1px solid var(--rule)}
+.parts tr:last-child>*{border-bottom:1px solid var(--rule)}
+.parts thead th{border:0;padding-bottom:10px;font-weight:500;font-size:.95rem;color:var(--mu)}
+.parts tbody th{font-weight:400;white-space:nowrap}
+.parts td:last-child{padding-right:0;color:var(--mu);white-space:nowrap}
+.parts tbody a{text-decoration-color:var(--cl)}
+.parts tbody a:hover{text-decoration-color:currentColor}
+.join .w{display:grid;gap:28px}
+.join p{max-width:36em}
+.join .acts{margin-top:8px}
+@media (max-width:760px){
+  .parts thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .parts tr{display:block;border-top:1px solid var(--rule);padding:16px 0}
+  .parts tr:last-child{border-bottom:1px solid var(--rule)}
+  .parts tbody th,.parts td,.parts tr:last-child>*{display:block;border:0;padding:0 0 4px;white-space:normal}
+}
+@media (min-width:900px){.join .w{grid-template-columns:1fr 1fr;gap:64px;align-items:start}}
+.join .w>div{display:grid;gap:18px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="hd"><div class="w">
+  <a class="brand" href="index.html"><img src="img/skyctl.svg" width="30" height="30" alt="">skyctl.space</a>
+  <nav aria-label="Main"><a href="#code">Code</a><a href="#join">Take part</a><a href="https://github.com/skyctl-space">GitHub</a></nav>
+</div></header>
+
+<main id="main">
+<div class="hub">
+  <div class="say w">
+    <h1>Open-source software for people who photograph the sky</h1>
+    <p class="lead">One app runs the telescope, one makes the timelapse, one draws the map. Use them, read them, change them.</p>
+    <ul class="apps">
+      <li><a href="https://skyctl.app/" data-show="skyctl">
+        <img class="own" src="img/skyctl.jpg" width="1400" height="1060" alt="The Sun in hydrogen-alpha light" loading="lazy">
+        <img class="icon" src="img/skyctl.svg" width="56" height="56" alt="">
+        <h2>SkyCtl<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></h2>
+        <p>Runs your telescope from a Raspberry Pi and your phone. It aims, follows the target by what the camera sees, records and stacks.</p>
+      </a></li>
+      <li><a href="sunlapse/index.html" data-show="sunlapse">
+        <img class="own" src="img/day-poster.jpg" width="1080" height="1350" alt="Prominences on the edge of the Sun, a frame of a timelapse" loading="lazy">
+        <img class="icon" src="img/sunlapse.svg" width="56" height="56" alt="">
+        <h2>SunLapse<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></h2>
+        <p>Turns a day of solar stacks into a timelapse, on your Mac or Windows computer.</p>
+      </a></li>
+      <li><a href="https://skyctl.app/skyview/" data-show="skyview">
+        <img class="own" src="img/skyview.jpg" width="1430" height="700" alt="A star map around Orion" loading="lazy">
+        <img class="icon" src="img/skyview.svg" width="56" height="56" alt="">
+        <h2>SkyView<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></h2>
+        <p>A map of the sky that runs in the browser. Try it here, or build it into your own page, as SkyCtl does.</p>
+      </a></li>
+    </ul>
+  </div>
+  <div class="stage" id="stage">
+    <figure id="s-skyctl" class="on"><img src="img/skyctl.jpg" alt="The Sun in hydrogen-alpha light, with prominences on its edge"><figcaption class="cap">The Sun in hydrogen-alpha, recorded with SkyCtl</figcaption></figure>
+    <figure id="s-sunlapse"><video src="video/day-960.mp4" poster="img/day-poster.jpg" muted loop playsinline preload="none" aria-label="Timelapse: prominences on the edge of the Sun move over seven hours"></video><figcaption class="cap">Seven hours of 23 December 2026, made with SunLapse</figcaption></figure>
+    <figure id="s-skyview"><img src="img/skyview.jpg" alt="A star map around Orion with constellation lines and a telescope's field on the Orion Nebula"><figcaption class="cap">Orion in SkyView, with a telescope’s field on the nebula</figcaption></figure>
+  </div>
+</div>
+
+<section class="sec parts" id="code"><div class="w">
+  <h2>The parts inside</h2>
+  <p class="lead">The apps are made of smaller pieces that do one job each. If one of them is what your own program needs, take it.</p>
+  <table>
+    <thead><tr><th scope="col">Part</th><th scope="col">What it does</th><th scope="col">Comes from</th></tr></thead>
+    <tbody>
+    <tr><th scope="row"><a href="https://github.com/skyctl-space/skyview"><code>skyview</code></a></th><td>Draws the sky in a web page: stars, constellations, deep-sky objects, planets, a horizon and your camera’s field</td><td>SkyView, for the web</td></tr>
+    <tr><th scope="row"><a href="https://github.com/skyctl-space/skyctl/tree/main/crates/stack"><code>skyctl-stack</code></a></th><td>Lucky imaging: ranks the frames of a recording, aligns and stacks them, writes FITS</td><td>SkyCtl, Rust</td></tr>
+    <tr><th scope="row"><a href="https://github.com/skyctl-space/skyctl/tree/main/crates/sky"><code>skyctl-sky</code></a></th><td>Sky maths: where an object is, when it rises and sets, when the night is dark</td><td>SkyCtl, Rust</td></tr>
+    <tr><th scope="row"><a href="https://github.com/skyctl-space/sunlapse/tree/main/crates/align"><code>limb-align</code></a></th><td>Finds the edge of the Sun, even when only a part of the disc is in the picture, and moves pictures by fractions of a pixel</td><td>SunLapse, Rust</td></tr>
+    <tr><th scope="row"><a href="https://github.com/skyctl-space/sunlapse/tree/main/crates/roll"><code>disc-roll</code></a></th><td>Measures how the solar disc turns in the picture over a day, as it does on an alt-azimuth mount</td><td>SunLapse, Rust</td></tr>
+    <tr><th scope="row"><a href="https://github.com/skyctl-space/sunlapse/tree/main/crates/sharpen"><code>stack-sharpen</code></a></th><td>Lucy-Richardson deconvolution and unsharp masks for stacked pictures</td><td>SunLapse, Rust</td></tr>
+    <tr><th scope="row"><a href="https://github.com/skyctl-space/sunlapse/tree/main/crates/tone"><code>tone-curves</code></a></th><td>Tone curves, histograms and local contrast</td><td>SunLapse, Rust</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="sec join" id="join"><div class="w">
+  <div>
+    <h2>Your telescope is the test we cannot run</h2>
+    <div class="acts"><a class="btn" href="https://github.com/skyctl-space">See the projects on GitHub</a><a class="btn two" href="https://github.com/sponsors/skyctl-space">Sponsor</a></div>
+  </div>
+  <div>
+    <p class="mu">The projects are young. What helps most is to hear how they do with your mount, your camera and your files, also when it goes wrong.</p>
+    <p class="mu">Report a problem: <a href="https://github.com/skyctl-space/skyctl/issues">SkyCtl</a>, <a href="https://github.com/skyctl-space/sunlapse/issues">SunLapse</a>, <a href="https://github.com/skyctl-space/skyview/issues">SkyView</a>.</p>
+  </div>
+</div></section>
+</main>
+
+<footer class="ft"><div class="w">
+  <nav aria-label="Apps"><a href="https://skyctl.app/">SkyCtl</a><a href="sunlapse/index.html">SunLapse</a><a href="https://skyctl.app/skyview/">SkyView</a><a href="https://github.com/skyctl-space">GitHub</a></nav>
+  <p class="cap">The code of all three apps is under the MIT licence. Star and sky data keep their own licences.</p>
+  <p class="cap">The map picture: star data from ESA, CC BY-NC 3.0 IGO; sky photograph DSS2 color, Digitized Sky Survey, STScI/NASA, colored and healpixed by CDS, for non-commercial use. The fonts are used under the <a href="fonts/OFL.txt">SIL Open Font Licence</a>.</p>
+</div></footer>
+
+<script>
+// Pointing at an app, or reaching it with the keyboard, brings its picture up like a disc rising over the edge.
+const stage = document.getElementById('stage'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+let on = 'skyctl', top_ = 1;
+function show(name) {
+  if (name === on || getComputedStyle(stage).display === 'none') return;
+  const next = document.getElementById('s-' + name), last = document.getElementById('s-' + on), film = next.querySelector('video');
+  on = name;
+  next.style.zIndex = ++top_;
+  next.classList.add('on');
+  if (film && !calm.matches) film.play().catch(() => {});
+  const done = () => { if (on === name) stage.querySelectorAll('figure').forEach(f => { if (f !== next) { f.classList.remove('on'); f.querySelector('video')?.pause(); } }); };
+  if (calm.matches || !last) return done();
+  next.animate([{ clipPath: 'circle(0% at 50% 108%)' }, { clipPath: 'circle(150% at 50% 108%)' }], { duration: 900, easing: 'cubic-bezier(.22,1,.36,1)' }).finished.then(done, () => {});
+}
+document.querySelectorAll('[data-show]').forEach(a => { for (const e of ['pointerenter', 'focus']) a.addEventListener(e, () => show(a.dataset.show)); });
+</script>
+</body>
+</html>

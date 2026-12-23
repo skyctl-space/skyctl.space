@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SunLapse: a day on the Sun, in twenty seconds</title>
+<meta name="claude:search" content="Landing page of SunLapse, a free open-source desktop app that turns a day of solar telescope stacks into a timelapse video. A visitor plays or drags through a real timelapse on a timeline of the day, sees how a frame is aligned, sharpened and colored, looks at screenshots, and downloads the app for Mac or Windows. Dark, warm product page with serif headings. Astrophotography software website.">
+<meta name="description" content="SunLapse turns a day of solar stacks into a timelapse. Free and open source, for Mac and Windows.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0E0C0B">
+<link rel="icon" href="../img/sunlapse.png" type="image/png">
+<link rel="stylesheet" href="../site.css">
+<style>
+.hero{padding:20px 0 40px}
+.hero .w{display:grid;gap:28px}
+.hero .say{display:grid;gap:20px;align-content:center;justify-items:start}
+.hero .icon{width:84px;height:84px}
+.film{position:relative;background:#000;border-radius:4px;overflow:hidden}
+.film video{width:100%;aspect-ratio:4/5;object-fit:cover}
+.clock{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.clock button{display:grid;place-items:center;flex:none;width:48px;height:48px;border:0;border-radius:50%;background:var(--ink);color:var(--bg);cursor:pointer}
+.clock button:hover{background:#fff}
+.clock button svg{width:20px;height:20px}
+.clock output{font:400 1.5rem var(--mono);font-variant-numeric:tabular-nums}
+.line{position:relative;height:96px;touch-action:pan-y;border-radius:3px}
+.line canvas{display:block;width:100%;height:100%}
+.line input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.line:focus-within:has(:focus-visible){outline:3px solid var(--sun);outline-offset:4px}
+.key{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:10px}
+.key i{display:inline-block;width:9px;height:9px;margin-right:8px;background:var(--cl)}
+.key i.no{background:var(--out)}
+@media (min-width:900px){
+  .hero{padding:12px 0 64px}
+  .hero .w{grid-template-columns:minmax(0,1fr) auto;gap:32px 72px}
+  .film{height:min(620px,calc(100vh - 318px));min-height:420px;aspect-ratio:4/5}
+  .film video{height:100%}
+  .day{grid-column:1/-1}
+}
+
+.steps{background:var(--band)}
+.steps .lead{margin:16px 0 40px}
+.tri{display:grid;gap:28px}
+.tri img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 25%}
+.tri figcaption{padding-top:16px;color:var(--mu)}
+.tri b{display:block;font:500 1.4rem/1.3 var(--serif);color:var(--ink)}
+@media (min-width:760px){.tri{grid-template-columns:repeat(3,1fr);gap:0}.tri img{aspect-ratio:auto}.tri figcaption{padding-right:28px}}
+
+.see .big{margin-top:44px;width:100%;border-radius:8px}
+.see .two{display:grid;gap:24px}
+.see .two p{max-width:34em;color:var(--mu)}
+.see .two div{display:grid;gap:16px;align-content:start}
+.side{padding-top:0}
+.side .w{display:grid;gap:32px}
+.side .say{display:grid;gap:16px;align-content:center}
+.side .say p{color:var(--mu)}
+.side img{width:100%;border-radius:8px}
+@media (min-width:900px){
+  .see .two{grid-template-columns:1fr 1fr;gap:64px}
+  .side .w{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:56px}
+  .side.turn .w{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
+  .side.turn .say{order:2}
+}
+
+.get{background:var(--band)}
+.get .w{display:grid;gap:40px}
+.get .say{display:grid;gap:22px;align-content:start}
+.get dl{border-bottom:1px solid var(--rule)}
+.get dl div{display:grid;gap:2px 24px;padding:16px 0;border-top:1px solid var(--rule)}
+.get dt{font-weight:600}
+.get dd{color:var(--mu)}
+@media (min-width:900px){.get .w{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px}.get dl div{grid-template-columns:8.5em 1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="hd"><div class="w">
+  <a class="brand" href="../index.html"><img src="../img/skyctl.svg" width="30" height="30" alt="">skyctl.space</a>
+  <nav aria-label="Main"><a href="https://github.com/skyctl-space/sunlapse/blob/main/docs/walkthrough.md">Your first timelapse</a><a href="https://github.com/skyctl-space/sunlapse/blob/main/docs/guide.md">Guide</a><a href="https://github.com/skyctl-space/sunlapse">GitHub</a></nav>
+</div></header>
+
+<main id="main">
+<section class="hero"><div class="w">
+  <div class="say">
+    <img class="icon" src="../img/sunlapse.svg" width="84" height="84" alt="">
+    <h1>A day on the Sun, in twenty seconds</h1>
+    <p class="lead">SunLapse makes a timelapse from a day of solar stacks. It leaves out the cloudy frames, aligns the others on the edge of the Sun, sharpens and colors them the way you like, and makes the video.</p>
+    <div class="acts"><a class="btn" href="#get">Download SunLapse</a><a class="btn two" href="https://github.com/skyctl-space/sunlapse">Read the code</a></div>
+    <p class="cap">Free and open source, in beta. For Mac and Windows.</p>
+  </div>
+  <div class="film"><video id="film" poster="../img/day-poster.jpg" width="1080" height="1350" muted loop playsinline preload="auto" aria-label="Timelapse in hydrogen-alpha light: gas flows along an arch between two prominences on the edge of the Sun">
+    <source src="../video/day-640.mp4" type="video/mp4" media="(max-width:700px)">
+    <source src="../video/day-960.mp4" type="video/mp4">
+  </video></div>
+  <div class="day">
+    <div class="clock"><button id="play" type="button" aria-label="Play"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path id="sign" d="M5 2.5v15l12-7.5z"/></svg></button><output id="time">07:48</output><span class="mu">23 December 2026. Drag through the day.</span></div>
+    <div class="line"><canvas id="line" aria-hidden="true"></canvas><input id="at" type="range" aria-label="Time of day"></div>
+    <p class="key cap"><span><i></i>488 stacks in the video, taller when sharper</span><span><i class="no"></i>39 left out</span></p>
+  </div>
+</div></section>
+
+<section class="sec steps"><div class="w">
+  <h2>What happens to every frame</h2>
+  <p class="lead">The stack of 09:33:42, after each step. The settings are yours; 488 frames get the same ones.</p>
+  <div class="tri">
+    <figure><img src="../img/step-aligned.jpg" width="720" height="860" alt="A soft grey picture of the edge of the Sun; the prominences are hardly visible" loading="lazy"><figcaption><b>Aligned</b>Placed by the edge of the Sun to a fraction of a pixel, and turned if it was taken after the meridian flip.</figcaption></figure>
+    <figure><img src="../img/step-sharpened.jpg" width="720" height="860" alt="The same picture, sharp and grey, with bright prominences and fine structure on the surface" loading="lazy"><figcaption><b>Sharpened</b>Deconvolution, unsharp masks and a tone curve, which here also brings out the prominences.</figcaption></figure>
+    <figure><img src="../img/step-finished.jpg" width="720" height="860" alt="The same picture in warm orange tones" loading="lazy"><figcaption><b>Colored</b>Curves for red, green and blue, and local contrast.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="sec see"><div class="w">
+  <div class="two">
+    <h2>It does the work first. Then you decide.</h2>
+    <div>
+      <p>Clouds, bumps of the mount and patchy stacks are left out by themselves, each with the reason. Play the day, and press X on any other frame that you do not want.</p>
+      <p>You can take back every choice. Your stacks are only read, and only what depends on a change is made again.</p>
+    </div>
+  </div>
+  <img class="big" src="../img/app-review.jpg" srcset="../img/app-review-1000.jpg 1000w, ../img/app-review.jpg 2000w" sizes="(min-width:1200px) 1120px, 94vw" width="2000" height="1294" alt="The SunLapse window: a finished frame, the steps it went through, the list of frames left out, and the day as a timeline" loading="lazy">
+</div></section>
+
+<section class="sec side"><div class="w">
+  <div class="say">
+    <h2>Adjust one frame, and all follow</h2>
+    <p>The picture changes under your hand. Compare it with the video before you make all frames again, and go back to the settings of any earlier video.</p>
+    <p>Settings files of ImPPG can be imported. If you have PixInsight, one of your process icons can make the color. You need neither.</p>
+  </div>
+  <img src="../img/app-color.jpg" srcset="../img/app-color-1000.jpg 1000w, ../img/app-color.jpg 2000w" sizes="(min-width:1200px) 700px, 94vw" width="2000" height="1294" alt="The color controls: curves over a histogram, and local contrast, next to the frame" loading="lazy">
+</div></section>
+
+<section class="sec side turn"><div class="w">
+  <div class="say">
+    <h2>Cut a copy for where you show it</h2>
+    <p>The full video keeps every pixel. For anywhere else, choose a size, drag the frame over the part you want, and put your logo in a corner. The video at the top of this page was made that way.</p>
+  </div>
+  <img src="../img/app-export.jpg" srcset="../img/app-export-1000.jpg 1000w, ../img/app-export.jpg 2000w" sizes="(min-width:1200px) 700px, 94vw" width="2000" height="1294" alt="Exporting: a frame over the picture shows the part that goes into the copy" loading="lazy">
+</div></section>
+
+<section class="sec get" id="get"><div class="w">
+  <div class="say">
+    <h2>Make one from your own day</h2>
+    <div class="acts"><a class="btn" href="https://github.com/skyctl-space/sunlapse/releases/latest">Download for Mac or Windows</a></div>
+    <p class="mu">The download page has a <code>.dmg</code> for the Mac and an <code>.exe</code> for Windows. Neither is signed with a paid certificate, so your system asks before it opens SunLapse the first time. <a href="https://github.com/skyctl-space/sunlapse/blob/main/docs/install.md">How to install it</a></p>
+  </div>
+  <dl>
+    <div><dt>Stacks</dt><dd>From SkyCtl, or a folder of FITS, TIFF or PNG files from any other program: monochrome, with the edge of the Sun in the picture</dd></div>
+    <div><dt>Mac</dt><dd>Apple silicon, macOS 13 or later</dd></div>
+    <div><dt>Windows</dt><dd>10 or 11. Built and tested automatically, but nobody has told us of a whole video made there yet</dd></div>
+    <div><dt>Disk</dt><dd>About 10 GB for a day of 400 stacks, most of which can be freed afterwards</dd></div>
+    <div><dt>Price</dt><dd>None. MIT licence, and you can <a href="https://github.com/sponsors/ddompe">sponsor the work</a></dd></div>
+  </dl>
+</div></section>
+</main>
+
+<footer class="ft"><div class="w">
+  <nav aria-label="Apps"><a href="../index.html">skyctl.space</a><a href="https://skyctl.app/">SkyCtl</a><a href="https://skyctl.app/skyview/">SkyView</a><a href="https://github.com/skyctl-space/sunlapse/issues">Report a problem</a></nav>
+  <p class="cap">SunLapse was inspired by <a href="https://github.com/GreatAttractor/imppg">ImPPG</a> by Filip Szczerek. PixInsight is a product of Pleiades Astrophoto, which has nothing to do with this project. The fonts are used under the <a href="../fonts/OFL.txt">SIL Open Font Licence</a>.</p>
+</div></footer>
+
+<script type="module">
+// Every stack of the day: quarter minutes since the one before, then its sharpness in percent; without one it was left out.
+const start = 468.75, day = '0.96 3.99 3.77 3.99 3.99 3.99 3.99 3.91 3.83 3.99 3.92 3.99 3.90 3.86 3.99 3.85 3.95 3.90 3.91 3.99 3.89 3.95 3.97 3.99 3.98 3.99 3.95 3.99 3.94 3.97 3.74 3.92 3.72 3.70 3.89 3.77 3.97 3.85 3.93 3.98 3.81 3.81 3.95 3.91 3.87 3.76 3.87 3.81 3.84 3.89 3.87 3.84 3.75 3.74 3.85 3.84 3.89 3.76 3.80 3.71 3.90 3.79 3.79 3.69 3.65 3.75 3.84 3.80 3.73 3.85 3.73 3.76 3.69 3.70 3.88 3.78 3.83 3.77 3.77 3.71 3.78 3.71 3.83 3.78 3.72 3.77 3.79 3.78 3.67 3.45 3.76 3.43 3.76 3.70 3.58 3.69 3.73 3.76 3.79 3.76 3.78 3.80 3.77 3.83 3.77 3.68 3.65 3.69 3.74 3.79 3.80 3.84 3.75 3.84 3.77 3.68 3.77 3.81 3.71 3.62 3.78 3.72 3.75 3.70 3.59 3.63 3.70 3.77 3.66 3.68 3.68 3.68 3.68 3.54 3.67 3.58 3.63 3.48 3.72 3.71 3.80 3.73 3.76 3.69 3.61 3.51 3.69 3.65 3.62 3.68 3.66 3.69 3.72 3.61 3.70 3.60 3.59 3.51 3.62 3.50 3.54 3.56 3.61 3.66 3.62 3.65 3.60 3.64 3.62 3.55 3.69 3.70 3.62 3.37 3.47 3.50 3.48 3.57 3.59 3.58 3.48 3.48 3.34 3.56 3.50 3.59 3.56 3.56 3.44 3.53 3.52 3.60 3.55 3.56 3.61 3.49 3.60 3.52 3.75 3.64 3.62 3.65 3.66 3.73 3.64 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3.55 3.62 3.47 3.61 3.54 3.54 3.60 3.51 3.61 3.52 3.54 3.52 3.51 3.47 3.36 3.47 3.52 3.50 3.51 3.55 3 3 3 3 3 3 3 3 3 3 3 3 3.43 3.39 3.45 3.38 3.42 3.40 3.47 3.49 3.31 3.42 3.42 3.43 3.47 3.36 3.52 3.51 3.49 3.46 3.36 3.48 3.44 3.50 3.46 3.47 3.55 3.52 3.50 3.35 3.51 3.45 3.49 3.48 3.41 3.48 3.50 3.51 3.48 3.45 3.58 3.50 3.55 3.49 3.46 3.58 3.47 3.44 3.46 3.43 3.47 3.44 3.39 3.43 3.46 3.37 21.53 3.48 3.37 3.38 3.46 3.26 3.41 3.47 3.43 3.42 3.50 3.45 3.49 4.46 3.43 3.47 3.54 3.47 3.38 3.30 3.43 3.22 3.42 3.33 3.29 3.45 3.42 3.46 3.45 3.51 3.40 3.34 3.45 3.37 3.42 3.37 3.31 3.30 3.25 3.45 3.28 3.27 3.34 3.35 3.31 3.33 3.32 3.32 3.38 3.38 3.39 3.46 3.40 3.42 3.42 3.32 3.32 3.33 3.31 3.34 3.41 3.28 3.28 3.49 3.35 3.37 3.34 3.34 3.52 3.30 3.37 3.38 3.40 3.34 3.36 3.37 3.31 3.25 3.21 3.36 3.28 3.34 3.26 3.17 3.20 3 3 3 3 3 3 3 3 112 3.33 3.33 3.37 3.34 3.31 3.32 3.27 3.27 3.35 3.41 3.39 3.41 3.33 3.33 3.41 3.34 3.44 3.28 3.35 3.36 3.32 3.25 3.30 3.36 3.39 3.29 3.38 3.33 3.40 3.42 3.36 3.39 3.38 3.44 3.37 3.45 3.33 3.39 3.32 3.33 3.32 3.32 3.44 3.33 3.35 3.37 3.44 3.38 3.46 3.39 3.40 3.32 3.39 3.33 3.41 3.52 3.52 3.52 3.48 3.52 3.52 3.43 3.35 3.54 3.47 3.46 3.43 3.54 3.61 3.56 3.56 3.37 3.41 3.44 3.42 3.49 3.44 3.49 3.48 3.58 3.67 3.53 3.44 3.48 3.46 3.51 3.48 3.44 3.62 3.55 3.42 3.38 3.33 3.60 3.61 3.61 3.32 3.42 3.36 3.33 3.43 3.43 3.42 3.40 3.50 3.58 3.47 3.52 3.51 3.57 3.55 3.61 3.57 3.50 3.45 3.48 3.64 3.52 3.34 3.56 3 3.38 3 3.50 3.44 3.49';
+
+// The same as time in minutes and sharpness from 0 to 1, or 0 if it was left out.
+let t = start;
+const stacks = day.split(' ').map(s => { const [d, v] = s.split('.'); t += d / 4; return { t, v: v ? v / 99 : 0 }; });
+const kept = stacks.filter(s => s.v), first = stacks[0].t, last = stacks.at(-1).t, FPS = 24, FLIP = 698.5;
+const $ = id => document.getElementById(id), film = $('film'), at = $('at'), line = $('line'), pen = line.getContext('2d');
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const [bar, gone, sun, ink, mute, sans] = ['--cl', '--out', '--sun', '--ink', '--mu', '--sans'].map(css);
+const clock = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(Math.floor(m % 60)).padStart(2, '0');
+at.min = first; at.max = last; at.step = .75; at.value = first;
+
+let now = 0, width = 0;
+const frame = () => Math.min(kept.length - 1, Math.floor(film.currentTime * FPS + .01));
+const x = m => 1 + (m - first) / (last - first) * (width - 3);
+
+function draw() {
+  const dpr = devicePixelRatio || 1, h = 96, base = 62;
+  if (line.width !== Math.round(width * dpr)) { line.width = Math.round(width * dpr); line.height = h * dpr; }
+  pen.setTransform(dpr, 0, 0, dpr, 0, 0); pen.clearRect(0, 0, width, h);
+  const thin = Math.max(.6, width / stacks.length * .62), here = kept[now].t;
+  for (const s of stacks) {
+    pen.fillStyle = !s.v ? gone : s.t <= here ? sun : bar;
+    if (s.v) { const y = 8 + s.v * 46; pen.fillRect(x(s.t), base - y, thin, y); } else pen.fillRect(x(s.t), base + 4, thin, 7);
+  }
+  pen.font = '13px ' + sans; pen.fillStyle = mute;
+  const every = width < 560 ? 2 : 1;
+  for (let k = 8; k < 15; k += every) { const s = clock(k * 60); pen.fillText(s, Math.min(x(k * 60), width - 36), 92); }
+  pen.strokeStyle = mute; pen.lineWidth = 1; pen.setLineDash([3, 3]); pen.beginPath(); pen.moveTo(x(FLIP), 0); pen.lineTo(x(FLIP), base + 11); pen.stroke(); pen.setLineDash([]);
+  pen.fillText('meridian flip', x(FLIP) + 7, 11);
+  pen.fillStyle = ink; pen.fillRect(x(here) - 1, 0, 2, base + 11);
+}
+function tell() {
+  now = frame(); const s = clock(kept[now].t);
+  $('time').textContent = s; if (document.activeElement !== at || !film.paused) at.value = kept[now].t; at.setAttribute('aria-valuetext', s); draw();
+}
+
+// Seeking: only the newest wish counts, so that dragging stays smooth.
+let wish = null;
+const seek = () => { if (wish === null || film.seeking || film.readyState < 1) return; film.currentTime = (wish + .5) / FPS; wish = null; };
+film.addEventListener('seeked', () => { tell(); seek(); });
+film.addEventListener('loadedmetadata', seek);
+let resume = false;
+at.addEventListener('pointerdown', () => { resume = !film.paused; film.pause(); });
+at.addEventListener('pointerup', () => { if (resume) film.play().catch(() => {}); resume = false; });
+at.addEventListener('input', () => { if (!film.paused) film.pause(); wish = kept.reduce((b, s, i) => Math.abs(s.t - at.value) < Math.abs(kept[b].t - at.value) ? i : b, 0); seek(); });
+
+const signs = { play: 'M5 2.5v15l12-7.5z', pause: 'M4 3h4.5v14H4zM11.5 3H16v14h-4.5z' };
+function tick() { if (film.paused) return; if (frame() !== now) tell(); requestAnimationFrame(tick); }
+const state = () => { $('sign').setAttribute('d', film.paused ? signs.play : signs.pause); $('play').setAttribute('aria-label', film.paused ? 'Play' : 'Pause'); tick(); };
+film.addEventListener('play', state); film.addEventListener('pause', state);
+$('play').addEventListener('click', () => film.paused ? film.play().catch(() => {}) : film.pause());
+
+new ResizeObserver(e => { width = e[0].contentRect.width; draw(); }).observe(line.parentElement);
+document.fonts?.ready.then(() => width && draw());
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) film.play().catch(() => {});
+</script>
+</body>
+</html>
