@@ -48,6 +48,8 @@
 .tri{display:grid;gap:28px}
 .tri img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 25%}
 .tri figcaption{padding-top:16px;color:var(--mu)}
+.prom .after{margin-top:28px}
+.prom .tri img{object-position:30% 50%}
 .tri b{display:block;font:500 1.4rem/1.3 var(--serif);color:var(--ink)}
 @media (min-width:760px){.tri{grid-template-columns:repeat(3,1fr);gap:0}.tri img{aspect-ratio:auto}.tri figcaption{padding-right:28px}}
 
@@ -132,6 +134,17 @@
     <p>Settings files of ImPPG can be imported. If you have PixInsight, one of your process icons can make the color. You need neither.</p>
   </div>
   <img src="../img/app-color.jpg" srcset="../img/app-color-1000.jpg 1000w, ../img/app-color.jpg 2000w" sizes="(min-width:1200px) 700px, 94vw" width="2000" height="1294" alt="The color controls: curves over a histogram, and local contrast, next to the frame" loading="lazy">
+</div></section>
+
+<section class="sec steps prom"><div class="w">
+  <h2>Prominences on their own terms</h2>
+  <p class="lead">A prominence is many times fainter than the disc below it. What sharpens one spoils the other, so each gets its own settings. Coming in the next beta.</p>
+  <div class="tri">
+    <figure><img src="../img/prom-one.jpg" width="760" height="620" alt="An arch of gas on the edge of the Sun, thin and pale before a brown sky" loading="lazy"><figcaption><b>One setting for everything</b>Bright enough for the arch, and the sky is no longer black.</figcaption></figure>
+    <figure><img src="../img/prom-own.jpg" width="760" height="620" alt="The same arch, brighter and with more threads, before a black sky with fine grain" loading="lazy"><figcaption><b>Its own setting outside the disc</b>The same single stack. The glow is gone and the threads of the arch come out, with some grain in the sky.</figcaption></figure>
+    <figure><img src="../img/prom-two.jpg" width="760" height="620" alt="The same arch before a clean black sky" loading="lazy"><figcaption><b>With a longer exposure added</b>SkyCtl records it in turn with the disc, here 8 times longer. SunLapse puts both together.</figcaption></figure>
+  </div>
+  <p class="cap after">8 December 2026, two stacks taken one after the other. The disc has the same settings in all three.</p>
 </div></section>
 
 <section class="sec side turn"><div class="w">
