@@ -44,6 +44,10 @@
   .stage figcaption{position:absolute;inset:auto 0 0;padding:64px 28px 20px;background:linear-gradient(transparent,rgba(14,12,11,.88));color:#E9DFD4}
 }
 
+.both{background:#000}
+.both .w{display:grid;gap:28px;align-items:center}
+.both .say{padding:0;justify-items:start}
+@media (min-width:900px){.both{padding:56px 0}.both .w{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:56px}}
 .parts{background:var(--band)}
 .parts .lead{margin:16px 0 40px}
 .parts table{width:100%;border-collapse:collapse}
@@ -106,6 +110,16 @@
     <figure id="s-skyview"><img src="img/skyview.jpg" alt="A star map around Orion with constellation lines and a telescope's field on the Orion Nebula"><figcaption class="cap">Orion in SkyView, with a telescope’s field on the nebula</figcaption></figure>
   </div>
 </div>
+
+<section class="sec both"><div class="w">
+  <div class="say">
+    <h2>One night, two of the apps</h2>
+    <p class="mu">On 24 December 2026, SkyCtl followed Jupiter for two and a half hours and recorded it every 40 seconds. SunLapse made this picture of it, and the timelapse.</p>
+    <p class="mu">The black dots are the shadows of Io and Ganymede. Ganymede itself is at the left.</p>
+    <a class="btn two" href="sunlapse/#planets">Watch the shadows cross</a>
+  </div>
+  <img src="img/jupiter.jpg" width="1500" height="1200" alt="Jupiter with brown belts, small white ovals and two round black shadows, and the moon Ganymede as a tiny disc beside it" loading="lazy">
+</div></section>
 
 <section class="sec parts" id="code"><div class="w">
   <h2>The parts inside</h2>

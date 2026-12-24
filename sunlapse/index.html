@@ -53,6 +53,14 @@
 .tri b{display:block;font:500 1.4rem/1.3 var(--serif);color:var(--ink)}
 @media (min-width:760px){.tri{grid-template-columns:repeat(3,1fr);gap:0}.tri img{aspect-ratio:auto}.tri figcaption{padding-right:28px}}
 
+.jup .lead{margin-top:16px}
+.jup .night{margin:40px 0 72px}
+.jup .night video{width:100%;aspect-ratio:3/2;border-radius:4px;background:#000}
+.jup .clock{margin:16px 0 0}
+.jup .tri img{aspect-ratio:1;object-position:50% 50%}
+.jup .after{margin-top:28px}
+@media (min-width:900px){.jup .night video{max-height:calc(100vh - 140px);object-fit:cover}}
+
 .see .big{margin-top:44px;width:100%;border-radius:8px}
 .see .two{display:grid;gap:24px}
 .see .two p{max-width:34em;color:var(--mu)}
@@ -147,6 +155,21 @@
   <p class="cap after">8 December 2026, two stacks taken one after the other. The disc has the same settings in all three.</p>
 </div></section>
 
+<section class="sec jup" id="planets"><div class="w">
+  <h2>Planets too</h2>
+  <p class="lead">Ganymede and Io pull their shadows across Jupiter and follow from the left. 203 pictures from two and a half hours, one about every 40 seconds.</p>
+  <figure class="night">
+    <video id="jup" src="../video/jupiter-1200.mp4" poster="../img/jupiter-poster.jpg" width="1200" height="800" muted loop playsinline preload="none" aria-label="Timelapse of Jupiter: two round black shadows cross the disc from left to right, and two moons come closer from the left"></video>
+    <figcaption class="clock"><button id="jup-play" type="button" aria-label="Play Jupiter"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path id="jup-sign" d="M5 2.5v15l12-7.5z"/></svg></button><output id="jup-time">00:21</output><span class="mu">24 December 2026, through a C11 with a 2x Barlow</span></figcaption>
+  </figure>
+  <div class="tri">
+    <figure><img src="../img/jupiter-one.jpg" width="760" height="760" alt="Jupiter, blurred and covered with grain; the two shadows are faint smudges" loading="lazy"><figcaption><b>One frame</b>One of the 400 in a short video, exposed for 10 milliseconds.</figcaption></figure>
+    <figure><img src="../img/jupiter-stack.jpg" width="760" height="760" alt="The same view without grain, and still soft" loading="lazy"><figcaption><b>Stacked</b>The sharpest 80 of them, laid on each other in small patches. On a Mac, SunLapse can do this from your videos.</figcaption></figure>
+    <figure><img src="../img/jupiter-finished.jpg" width="760" height="760" alt="The same view, sharp: two black shadows, brown belts with ragged edges, and small white ovals" loading="lazy"><figcaption><b>Finished</b>Colors laid on each other, averaged with the pictures before and after, and sharpened with deconvolution and wavelets.</figcaption></figure>
+  </div>
+  <p class="cap after">The picture of 01:52:43. The first two have the brightness and color of the last, so that you can compare them.</p>
+</div></section>
+
 <section class="sec side turn"><div class="w">
   <div class="say">
     <h2>Cut a copy for where you show it</h2>
@@ -162,7 +185,7 @@
     <p class="mu">The download page has a <code>.dmg</code> for the Mac and an <code>.exe</code> for Windows. Neither is signed with a paid certificate, so your system asks before it opens SunLapse the first time. <a href="https://github.com/skyctl-space/sunlapse/blob/main/docs/install.md">How to install it</a></p>
   </div>
   <dl>
-    <div><dt>Stacks</dt><dd>From SkyCtl, or a folder of FITS, TIFF or PNG files from any other program, monochrome or in color: with the edge of the Sun or the Moon in the picture, or a whole planet</dd></div>
+    <div><dt>Stacks</dt><dd>From SkyCtl, or a folder of FITS, TIFF or PNG files from any other program, monochrome or in color: with the edge of the Sun or the Moon in the picture, or a whole planet. On a Mac also SER videos, which are stacked first</dd></div>
     <div><dt>Mac</dt><dd>Apple silicon, macOS 13 or later</dd></div>
     <div><dt>Windows</dt><dd>10 or 11. Built and tested automatically, but nobody has told us of a whole video made there yet</dd></div>
     <div><dt>Disk</dt><dd>About 10 GB for a day of 400 stacks, most of which can be freed afterwards</dd></div>
@@ -233,7 +256,20 @@ $('play').addEventListener('click', () => film.paused ? film.play().catch(() => 
 
 new ResizeObserver(e => { width = e[0].contentRect.width; draw(); }).observe(line.parentElement);
 document.fonts?.ready.then(() => width && draw());
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) film.play().catch(() => {});
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!still) film.play().catch(() => {});
+
+// Jupiter: the seconds between its pictures. It plays while it is in view, unless the visitor stopped it.
+{
+  let t = 1265;
+  const times = '0 167 60 125 45 66 40 40 40 40 40 40 62 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 233 57 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 67 40 40 136 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 41 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 80 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40'.split(' ').map(d => t += +d);
+  const v = $('jup'), b = $('jup-play'); let stopped = still;
+  const show = () => { $('jup-time').textContent = clock(times[Math.min(times.length - 1, Math.floor(v.currentTime * 20 + .01))] / 60); if (!v.paused) requestAnimationFrame(show); };
+  const turn = () => { $('jup-sign').setAttribute('d', v.paused ? signs.play : signs.pause); b.setAttribute('aria-label', v.paused ? 'Play Jupiter' : 'Pause Jupiter'); show(); };
+  v.addEventListener('play', turn); v.addEventListener('pause', turn);
+  b.addEventListener('click', () => { stopped = !v.paused; v.paused ? v.play().catch(() => {}) : v.pause(); });
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); else if (!stopped) v.play().catch(() => {}); }, { threshold: .35 }).observe(v);
+}
 </script>
 </body>
 </html>
