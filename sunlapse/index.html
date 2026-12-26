@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>SunLapse: a day on the Sun, in twenty seconds</title>
-<meta name="claude:search" content="Landing page of SunLapse, a free open-source desktop app that turns a day of solar telescope stacks into a timelapse video. A visitor plays or drags through a real timelapse on a timeline of the day, sees how a frame is aligned, sharpened and colored, looks at screenshots, and downloads the app for Mac or Windows. Dark, warm product page with serif headings. Astrophotography software website.">
-<meta name="description" content="SunLapse turns a day of solar stacks into a timelapse. Free and open source, for Mac and Windows.">
+<meta name="claude:search" content="Landing page of SunLapse, a free open-source desktop app that turns a day of solar telescope stacks into a timelapse video. A visitor plays or drags through a real timelapse on a timeline of the day, sees how a frame is aligned, sharpened and colored, looks at screenshots, and downloads the app for Mac, Windows or Linux. Dark, warm product page with serif headings. Astrophotography software website.">
+<meta name="description" content="SunLapse turns a day of solar stacks into a timelapse. Free and open source, for Mac, Windows and Linux.">
 <link rel="canonical" href="https://skyctl.space/sunlapse/">
 <meta property="og:title" content="SunLapse: a day on the Sun, in twenty seconds">
-<meta property="og:description" content="Turns a day of solar stacks into a timelapse. Free and open source, for Mac and Windows.">
+<meta property="og:description" content="Turns a day of solar stacks into a timelapse. Free and open source, for Mac, Windows and Linux.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://skyctl.space/sunlapse/">
 <meta property="og:image" content="https://skyctl.space/img/sunlapse-social.jpg">
@@ -102,7 +102,7 @@
     <h1>A day on the Sun, in twenty seconds</h1>
     <p class="lead">SunLapse makes a timelapse from a day of stacks of the Sun, and now also of the Moon or a planet. It leaves out the cloudy frames, aligns the others, sharpens and colors them the way you like, and makes the video.</p>
     <div class="acts"><a class="btn" href="#get">Download SunLapse</a><a class="btn two" href="https://github.com/skyctl-space/sunlapse">Read the code</a></div>
-    <p class="cap">Free and open source, in beta. For Mac and Windows.</p>
+    <p class="cap">Free and open source, in beta. For Mac, Windows and Linux.</p>
   </div>
   <div class="film"><video id="film" poster="../img/day-poster.jpg" width="1080" height="1350" muted loop playsinline preload="auto" aria-label="Timelapse in hydrogen-alpha light: gas flows along an arch between two prominences on the edge of the Sun">
     <source src="../video/day-640.mp4" type="video/mp4" media="(max-width:700px)">
@@ -165,7 +165,7 @@
   </figure>
   <div class="tri">
     <figure><img src="../img/jupiter-one.jpg" width="760" height="760" alt="Jupiter, blurred and covered with grain; the two shadows are faint smudges" loading="lazy"><figcaption><b>One frame</b>One of the 400 in a short video, exposed for 10 milliseconds.</figcaption></figure>
-    <figure><img src="../img/jupiter-stack.jpg" width="760" height="760" alt="The same view without grain, and still soft" loading="lazy"><figcaption><b>Stacked</b>The sharpest 80 of them, laid on each other in small patches. On a Mac, SunLapse can do this from your videos.</figcaption></figure>
+    <figure><img src="../img/jupiter-stack.jpg" width="760" height="760" alt="The same view without grain, and still soft" loading="lazy"><figcaption><b>Stacked</b>The sharpest 80 of them, laid on each other in small patches. On a Mac and on Linux, SunLapse can do this from your videos.</figcaption></figure>
     <figure><img src="../img/jupiter-finished.jpg" width="760" height="760" alt="The same view, sharp: two black shadows, brown belts with ragged edges, and small white ovals" loading="lazy"><figcaption><b>Finished</b>Colors laid on each other, averaged with the pictures before and after, and sharpened with deconvolution and wavelets.</figcaption></figure>
   </div>
   <p class="cap after">The picture of 01:52:43. The first two have the brightness and color of the last, so that you can compare them.</p>
@@ -191,13 +191,14 @@
 <section class="sec get" id="get"><div class="w">
   <div class="say">
     <h2>Make one from your own day</h2>
-    <div class="acts"><a class="btn" href="https://github.com/skyctl-space/sunlapse/releases/latest">Download for Mac or Windows</a></div>
-    <p class="mu">The download page has a <code>.dmg</code> for the Mac and an <code>.exe</code> for Windows. Neither is signed with a paid certificate, so your system asks before it opens SunLapse the first time. <a href="https://github.com/skyctl-space/sunlapse/blob/main/docs/install.md">How to install it</a></p>
+    <div class="acts"><a class="btn" href="https://github.com/skyctl-space/sunlapse/releases/latest">Download for Mac, Windows or Linux</a></div>
+    <p class="mu">The download page has a <code>.dmg</code> for the Mac, an <code>.exe</code> for Windows, and for Linux a <code>.deb</code> and an <code>.AppImage</code>. None is signed with a paid certificate, so a Mac or Windows asks before it opens SunLapse the first time. <a href="https://github.com/skyctl-space/sunlapse/blob/main/docs/install.md">How to install it</a></p>
   </div>
   <dl>
-    <div><dt>Stacks</dt><dd>From SkyCtl, or a folder of FITS, TIFF or PNG files from any other program, monochrome or in color, or the raw frames of a color camera: with the edge of the Sun or the Moon in the picture, or a whole planet. On a Mac also SER videos, which are stacked first</dd></div>
+    <div><dt>Stacks</dt><dd>From SkyCtl, or a folder of FITS, TIFF or PNG files from any other program, monochrome or in color, or the raw frames of a color camera: with the edge of the Sun or the Moon in the picture, or a whole planet. On a Mac and on Linux also SER videos, which are stacked first</dd></div>
     <div><dt>Mac</dt><dd>Apple silicon, macOS 13 or later</dd></div>
     <div><dt>Windows</dt><dd>10 or 11. Built and tested automatically, but nobody has told us of a whole video made there yet</dd></div>
+    <div><dt>Linux</dt><dd>Intel or AMD processor, and a system from 2022 or later: Ubuntu 22.04, Debian 12, Mint 21, Fedora 36 or newer. This version is new and was only tried on virtual computers, so <a href="https://github.com/skyctl-space/sunlapse/issues">tell us</a> how it does on yours</dd></div>
     <div><dt>Disk</dt><dd>About 10 GB for a day of 400 stacks, most of which can be freed afterwards</dd></div>
     <div><dt>Price</dt><dd>None. MIT licence, and you can <a href="https://github.com/sponsors/ddompe">sponsor the work</a></dd></div>
   </dl>
