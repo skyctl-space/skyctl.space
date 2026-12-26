@@ -37,8 +37,9 @@
 .key i.no{background:var(--out)}
 @media (min-width:900px){
   .hero{padding:12px 0 64px}
-  .hero .w{grid-template-columns:minmax(0,1fr) auto;gap:32px 72px}
-  .film{height:min(620px,calc(100vh - 318px));min-height:420px;aspect-ratio:4/5}
+  /* the width is given: for "auto" Safari takes that of the video file, and leaves nothing for the words */
+  .hero .w{--high:clamp(420px,100vh - 318px,620px);grid-template-columns:minmax(0,1fr) calc(var(--high)*.8);gap:32px 72px}
+  .film{height:var(--high)}
   .film video{height:100%}
   .day{grid-column:1/-1}
 }
