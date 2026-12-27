@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Settings, language and disk space: the SunLapse manual</title>
-<meta name="description" content="The manual of SunLapse 1.0 beta 14, which makes timelapses of the Sun, the Moon and planets.">
+<meta name="description" content="The manual of SunLapse 1.0 beta 15, which makes timelapses of the Sun, the Moon and planets.">
 <link rel="canonical" href="https://skyctl.space/sunlapse/manual/settings.html">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0E0C0B">
@@ -19,7 +19,7 @@
 </div></header>
 <div class="w book">
 <nav class="chapters" aria-label="Chapters"><details open><summary>Chapters</summary>
-<p class="of">For version 1.0 beta 14. <a href="changes.html">Other versions</a></p>
+<p class="of">For version 1.0 beta 15. <a href="changes.html">Other versions</a></p>
 <h2>Start</h2><ul><li><a href="index.html">Overview</a></li><li><a href="first-timelapse.html">Your first timelapse</a></li><li><a href="features.html">What SunLapse can do</a></li></ul><h2>In detail</h2><ul><li><a href="a-day.html">A day, from opening to the video</a></li><li><a href="your-pictures.html">Your pictures and videos</a></li><li><a href="moon-planets-eclipses.html">The Moon, planets and eclipses</a></li><li><a href="alt-azimuth.html">Alt-azimuth mounts and field rotation</a></li><li><a href="frames.html">Frames, keys and the command line</a></li><li><a href="look.html">Look</a></li><li><a href="video.html">Video and copies</a></li><li><a href="files.html">Pictures for PixInsight and other programs</a></li><li><a href="measuring.html">Measuring</a></li><li><a href="settings.html" aria-current="page">Settings, language and disk space</a><ul><li><a href="#settings">Settings</a></li><li><a href="#freeing-disk-space">Freeing disk space</a></li></ul></li></ul><h2>Behind it</h2><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="install.html">Installing SunLapse</a></li><li><a href="changes.html">What each version brought</a></li></ul>
 </details></nav>
 <main id="main">
@@ -48,7 +48,7 @@
 [video]
 # fps = 30.0
 </code></pre>
-<p><strong>The language</strong> of the window is that of your computer, if it is English, Spanish or French, and otherwise English. <em>Language</em> in the settings, or the choice above the list of days, changes it. This guide, the command line and the names of files are in English. If a translation is wrong or odd, <a href="https://github.com/skyctl-space/sunlapse/issues">tell us</a>, or <a href="https://github.com/skyctl-space/sunlapse/blob/v1.0.0-beta.14/docs/translating.md">correct it</a>.</p>
+<p><strong>The language</strong> of the window is that of your computer, if it is English, Spanish or French, and otherwise English. <em>Language</em> in the settings, or the choice above the list of days, changes it. This guide, the command line and the names of files are in English. If a translation is wrong or odd, <a href="https://github.com/skyctl-space/sunlapse/issues">tell us</a>, or <a href="https://github.com/skyctl-space/sunlapse/blob/v1.0.0-beta.15/docs/translating.md">correct it</a>.</p>
 <p><strong>New versions:</strong> SunLapse asks GitHub when it starts, and once a day. If there is one, a button <em>Get …</em> appears at the top. Nothing is loaded or installed before you press it and say so. You can switch this off, and look yourself in <em>Help and keys</em>, <em>About SunLapse</em>. <em>Also test versions</em> offers what comes next, earlier and less tried; it is off unless you switch it on.</p>
 <h2 id="freeing-disk-space">Freeing disk space<a class="here" href="#freeing-disk-space" aria-label="Link to this part">#</a></h2>
 <p><em>Finished</em> has <em>Free … on the disk…</em>. It moves the working files to the Trash and keeps the videos and the finished pictures. If you change something later, they are made again from your stacks.</p>
@@ -67,10 +67,10 @@ sunlapse drop 2026-12-22                # everything but the final pictures and 
 // a small screen begins with the list of chapters closed
 if (matchMedia('(max-width:899px)').matches) document.querySelector('.chapters details').open = false;
 fetch('versions.json').then(r => r.json()).then(all => {
-  if (all[0].folder === '1.0-beta-14') return;
+  if (all[0].folder === '1.0-beta-15') return;
   const p = document.getElementById('newer'), a = document.createElement('a');
   a.href = 'index.html'; a.textContent = `The newest is ${all[0].name}`;
-  p.append('This is the manual of version 1.0 beta 14. ', a, '.'); p.hidden = false;
+  p.append('This is the manual of version 1.0 beta 15. ', a, '.'); p.hidden = false;
 }).catch(() => {});
 </script>
 </body>

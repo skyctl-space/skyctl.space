@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pictures for PixInsight and other programs: the SunLapse manual</title>
+<meta name="description" content="The manual of SunLapse 1.0 beta 15, which makes timelapses of the Sun, the Moon and planets.">
+<link rel="canonical" href="https://skyctl.space/sunlapse/manual/files.html">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0E0C0B">
+<link rel="icon" href="../../../img/sunlapse.png" type="image/png">
+<link rel="stylesheet" href="../../../site.css">
+<link rel="stylesheet" href="../manual.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="hd"><div class="w">
+  <a class="brand" href="../../../sunlapse/index.html"><img src="../../../img/sunlapse.svg" width="30" height="30" alt="">SunLapse</a>
+  <nav aria-label="Main"><a href="../index.html">Manual</a><a href="https://github.com/skyctl-space/sunlapse/releases/latest">Download</a><a href="https://github.com/skyctl-space/sunlapse">GitHub</a></nav>
+</div></header>
+<div class="w book">
+<nav class="chapters" aria-label="Chapters"><details open><summary>Chapters</summary>
+<p class="of">For version 1.0 beta 15. <a href="changes.html">Other versions</a></p>
+<h2>Start</h2><ul><li><a href="index.html">Overview</a></li><li><a href="first-timelapse.html">Your first timelapse</a></li><li><a href="features.html">What SunLapse can do</a></li></ul><h2>In detail</h2><ul><li><a href="a-day.html">A day, from opening to the video</a></li><li><a href="your-pictures.html">Your pictures and videos</a></li><li><a href="moon-planets-eclipses.html">The Moon, planets and eclipses</a></li><li><a href="alt-azimuth.html">Alt-azimuth mounts and field rotation</a></li><li><a href="frames.html">Frames, keys and the command line</a></li><li><a href="look.html">Look</a></li><li><a href="video.html">Video and copies</a></li><li><a href="files.html" aria-current="page">Pictures for PixInsight and other programs</a></li><li><a href="measuring.html">Measuring</a></li><li><a href="settings.html">Settings, language and disk space</a></li></ul><h2>Behind it</h2><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="install.html">Installing SunLapse</a></li><li><a href="changes.html">What each version brought</a></li></ul>
+</details></nav>
+<main id="main">
+<p class="newer" id="newer" hidden></p>
+<h1>Pictures for PixInsight and other programs</h1>
+<p>To go on with the pictures yourself, there are two ways:</p>
+<ul>
+<li><strong>One frame:</strong> <em>Frame to PixInsight…</em> or <em>Frame to Siril…</em> on the picture. It opens the frame there, or saves it as a file. No video is needed for that. <em>Open pictures with</em> in the <em>Settings</em> has the program, which can also be another one; for that TIFF is suggested first, because it may not read FITS. If you have none, the button is called <em>Save this frame…</em>.</li>
+<li><strong>All frames as files,</strong> in <em>Video</em>: a folder with one file for each frame of the video, in order. Frames that you left out are not in it. It is made in the same run as the video.</li>
+</ul>
+<p>Then choose how far they are made:</p>
+<div class="wide" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What you get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aligned</td>
+<td>the light as it was recorded, linear. Several exposures are put together, the frames are aligned, a planet is averaged with its neighbors. Nothing else, so you can sharpen yourself</td>
+</tr>
+<tr>
+<td>Sharpened</td>
+<td>also with your sharpening and its tone curve, before the color. This is the usual choice for PixInsight: only the color is left to do</td>
+</tr>
+<tr>
+<td>Finished</td>
+<td>with the color, as in the video</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first two are FITS files with 32 bits, with the time, the exposure and the other headers of your stacks, or TIFF with 16 bits if your program does not read FITS. Finished pictures are TIFF files with 16 bits for each color, or PNG or JPEG for showing them.</p>
+<blockquote>
+<p>FITS files that beta 6 made are upside down in Siril. Make them again, or mirror them there from top to bottom.</p>
+</blockquote>
+<p>You get the whole picture, or a part of it that you choose with the bright frame. It is never resized. On finished pictures you can put your logo and your <a href="measuring.html">measurements</a>.</p>
+<p>The panel tells how much space the files take. They are named like <code>SunLapse_0001_093015_sharpened.fits</code>: the number in the video, the time, the step. When they are made again, the old folder goes to the Trash. <em>Save them somewhere else…</em> makes a new folder in a place of your choice, and never writes into one that is there already.</p>
+<p>The FITS files begin with the bottom row, as Siril and PixInsight expect it.</p>
+<p>To work on a whole folder in PixInsight, set up your process on one picture and run it on the others with an ImageContainer.</p>
+<p>On the command line:</p>
+<pre><code>sunlapse export 2026-12-22 --as pictures --stage aligned --to ~/Pictures/aligned
+sunlapse export 2026-12-22 --as still --frame 093015
+</code></pre>
+<p>Without <code>--stage</code> and <code>--format</code> it is as the last time. Without <code>--frame</code> it is the sharpest frame.</p>
+<nav class="steps" aria-label="Next chapter"><a class="back" href="video.html"><span>Before</span>Video and copies</a><a class="on" href="measuring.html"><span>Next</span>Measuring</a></nav>
+</main>
+</div>
+<footer class="ft"><div class="w">
+  <nav aria-label="Pages"><a href="../../../index.html">skyctl.space</a><a href="../../../sunlapse/index.html">SunLapse</a><a href="https://github.com/skyctl-space/sunlapse/issues">Report a problem</a></nav>
+</div></footer>
+<script>
+// a small screen begins with the list of chapters closed
+if (matchMedia('(max-width:899px)').matches) document.querySelector('.chapters details').open = false;
+fetch('../versions.json').then(r => r.json()).then(all => {
+  if (all[0].folder === '1.0-beta-15') return;
+  const p = document.getElementById('newer'), a = document.createElement('a');
+  a.href = '../index.html'; a.textContent = `The newest is ${all[0].name}`;
+  p.append('This is the manual of version 1.0 beta 15. ', a, '.'); p.hidden = false;
+}).catch(() => {});
+</script>
+</body>
+</html>

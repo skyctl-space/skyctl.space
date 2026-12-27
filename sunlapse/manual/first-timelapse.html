@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Your first timelapse: the SunLapse manual</title>
-<meta name="description" content="The manual of SunLapse 1.0 beta 14, which makes timelapses of the Sun, the Moon and planets.">
+<meta name="description" content="The manual of SunLapse 1.0 beta 15, which makes timelapses of the Sun, the Moon and planets.">
 <link rel="canonical" href="https://skyctl.space/sunlapse/manual/first-timelapse.html">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0E0C0B">
@@ -19,7 +19,7 @@
 </div></header>
 <div class="w book">
 <nav class="chapters" aria-label="Chapters"><details open><summary>Chapters</summary>
-<p class="of">For version 1.0 beta 14. <a href="changes.html">Other versions</a></p>
+<p class="of">For version 1.0 beta 15. <a href="changes.html">Other versions</a></p>
 <h2>Start</h2><ul><li><a href="index.html">Overview</a></li><li><a href="first-timelapse.html" aria-current="page">Your first timelapse</a><ul><li><a href="#1-open-the-day">
 Open the day
 </a></li><li><a href="#2-leave-out-what-disturbs-you">
@@ -99,10 +99,10 @@ Finished
 // a small screen begins with the list of chapters closed
 if (matchMedia('(max-width:899px)').matches) document.querySelector('.chapters details').open = false;
 fetch('versions.json').then(r => r.json()).then(all => {
-  if (all[0].folder === '1.0-beta-14') return;
+  if (all[0].folder === '1.0-beta-15') return;
   const p = document.getElementById('newer'), a = document.createElement('a');
   a.href = 'index.html'; a.textContent = `The newest is ${all[0].name}`;
-  p.append('This is the manual of version 1.0 beta 14. ', a, '.'); p.hidden = false;
+  p.append('This is the manual of version 1.0 beta 15. ', a, '.'); p.hidden = false;
 }).catch(() => {});
 </script>
 </body>

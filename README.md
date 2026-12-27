@@ -17,7 +17,7 @@ To see a change before it is live, serve the folder: `python3 -m http.server`, t
 Everything in `sunlapse/manual/` except `manual.css` is generated from `docs/` of SunLapse, so change the text there. For a new version, in the folder of SunLapse:
 
 ```bash
-scripts/manual.py 1.0.0-beta.14 /path/to/skyctl.space
+scripts/manual.py 1.0.0-beta.15 /path/to/skyctl.space
 ```
 
 It writes the newest manual and a copy for that version, and leaves the copies of older versions as they are.

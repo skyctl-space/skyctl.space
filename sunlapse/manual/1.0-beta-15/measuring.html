@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Measuring: the SunLapse manual</title>
+<meta name="description" content="The manual of SunLapse 1.0 beta 15, which makes timelapses of the Sun, the Moon and planets.">
+<link rel="canonical" href="https://skyctl.space/sunlapse/manual/measuring.html">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0E0C0B">
+<link rel="icon" href="../../../img/sunlapse.png" type="image/png">
+<link rel="stylesheet" href="../../../site.css">
+<link rel="stylesheet" href="../manual.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="hd"><div class="w">
+  <a class="brand" href="../../../sunlapse/index.html"><img src="../../../img/sunlapse.svg" width="30" height="30" alt="">SunLapse</a>
+  <nav aria-label="Main"><a href="../index.html">Manual</a><a href="https://github.com/skyctl-space/sunlapse/releases/latest">Download</a><a href="https://github.com/skyctl-space/sunlapse">GitHub</a></nav>
+</div></header>
+<div class="w book">
+<nav class="chapters" aria-label="Chapters"><details open><summary>Chapters</summary>
+<p class="of">For version 1.0 beta 15. <a href="changes.html">Other versions</a></p>
+<h2>Start</h2><ul><li><a href="index.html">Overview</a></li><li><a href="first-timelapse.html">Your first timelapse</a></li><li><a href="features.html">What SunLapse can do</a></li></ul><h2>In detail</h2><ul><li><a href="a-day.html">A day, from opening to the video</a></li><li><a href="your-pictures.html">Your pictures and videos</a></li><li><a href="moon-planets-eclipses.html">The Moon, planets and eclipses</a></li><li><a href="alt-azimuth.html">Alt-azimuth mounts and field rotation</a></li><li><a href="frames.html">Frames, keys and the command line</a></li><li><a href="look.html">Look</a></li><li><a href="video.html">Video and copies</a></li><li><a href="files.html">Pictures for PixInsight and other programs</a></li><li><a href="measuring.html" aria-current="page">Measuring</a></li><li><a href="settings.html">Settings, language and disk space</a></li></ul><h2>Behind it</h2><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="install.html">Installing SunLapse</a></li><li><a href="changes.html">What each version brought</a></li></ul>
+</details></nav>
+<main id="main">
+<p class="newer" id="newer" hidden></p>
+<h1>Measuring</h1>
+<p>On the Sun and the Moon you can measure, and show how large things are. Press <em>Measure</em> on the picture, or <code>M</code>, in <em>Look</em> or <em>Finished</em>.</p>
+<p><img alt="Measuring: the Earth beside a prominence, whose height is 161 300 km, and a scale at the bottom" src="../img/measure-c25042b2.jpg" width="2720" height="1800" loading="lazy" /></p>
+<p><strong>Laid over the picture:</strong></p>
+<div class="wide" tabindex="0" role="region" aria-label="Table"><table>
+
+<tbody>
+<tr>
+<td>Earth for scale</td>
+<td>only on the Sun: as large as it would be there. Drag it to where you need it. <em>With the Moon</em> puts the Moon beside it, <em>At its distance</em> as far away as it is</td>
+</tr>
+<tr>
+<td>Heights</td>
+<td>circles above the edge, with their height</td>
+</tr>
+<tr>
+<td>Scale</td>
+<td>a bar with its length</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>when the frame was recorded, in universal time</td>
+</tr>
+<tr>
+<td>Edge</td>
+<td>where the edge of the disc is</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Measured by clicking:</strong></p>
+<div class="wide" tabindex="0" role="region" aria-label="Table"><table>
+
+<tbody>
+<tr>
+<td>Height</td>
+<td>of a prominence above the edge: click on its top</td>
+</tr>
+<tr>
+<td>Distance</td>
+<td>between two points, along the curved surface or straight across: click on the words beside the value to change that</td>
+</tr>
+<tr>
+<td>Path</td>
+<td>along a filament: click on several points, or draw with the button held</td>
+</tr>
+<tr>
+<td>Area</td>
+<td>of a spot or a region, in millionths of the visible half of the Sun, and in Earths; on the Moon in km²</td>
+</tr>
+<tr>
+<td>Place</td>
+<td>latitude and longitude of a point</td>
+</tr>
+</tbody>
+</table></div>
+<p>The value stands beside the pointer before you click. The list below has everything that you measured, with a name if you give it one. The points can be dragged afterwards.</p>
+<p><strong>North</strong> has to be set once for each day, for the grid, the arrows and <em>Place</em>. Press <em>Set north…</em> and turn the grid until it fits. When the Sun was seen to turn, over an hour or more, the grid is already there to a few degrees. A link opens a map of the Sun of that day in your browser, to compare the spots. If the picture is mirrored, as with a star diagonal, say so there: if it is wrong, the regions are on the opposite side.</p>
+<p><strong>What moves:</strong> if north is set, marks on the Sun move with it through the day. Otherwise they are shown only close to the time when they were measured, and so are heights, because a prominence changes. A mark that is not on the present frame is gray in the list; click on its time to go there.</p>
+<p><strong>What you laid over the picture stays with the day.</strong> The video never shows it. Copies, finished pictures and a single frame can have it: tick <em>With the measurements</em>. The eye beside <em>Measure</em> hides it for a while.</p>
+<p><strong>The words in the picture,</strong> such as <em>Earth</em>, are in the language of the window. A copy that is made already keeps the ones it has.</p>
+<p><strong>On the Moon,</strong> latitude and longitude are lunar coordinates. They are worked out for the middle of the Earth, so they can be up to 1 degree off where you are. Lengths and areas are not affected. <em>Height</em> is for what stands out beyond the edge, not for the depth of a crater.</p>
+<p><strong>How exact is it?</strong> Values are rounded to what one recorded pixel is worth. Near the edge that is a lot, so farther than 80 degrees from the middle nothing is measured on the surface. In H-alpha the edge lies a little higher than the Sun's official one, so lengths may be too small by up to half a percent. With an equatorial mount that is not aligned well the picture turns a little over the day. That is measured, and a mark is within two or three recorded pixels of its spot after five hours. On a day from an earlier version it is looked up when you open <em>Measure</em> for the first time, which takes some seconds.</p>
+<p>Planets cannot be measured yet.</p>
+<nav class="steps" aria-label="Next chapter"><a class="back" href="files.html"><span>Before</span>Pictures for PixInsight and other programs</a><a class="on" href="settings.html"><span>Next</span>Settings, language and disk space</a></nav>
+</main>
+</div>
+<footer class="ft"><div class="w">
+  <nav aria-label="Pages"><a href="../../../index.html">skyctl.space</a><a href="../../../sunlapse/index.html">SunLapse</a><a href="https://github.com/skyctl-space/sunlapse/issues">Report a problem</a></nav>
+</div></footer>
+<script>
+// a small screen begins with the list of chapters closed
+if (matchMedia('(max-width:899px)').matches) document.querySelector('.chapters details').open = false;
+fetch('../versions.json').then(r => r.json()).then(all => {
+  if (all[0].folder === '1.0-beta-15') return;
+  const p = document.getElementById('newer'), a = document.createElement('a');
+  a.href = '../index.html'; a.textContent = `The newest is ${all[0].name}`;
+  p.append('This is the manual of version 1.0 beta 15. ', a, '.'); p.hidden = false;
+}).catch(() => {});
+</script>
+</body>
+</html>

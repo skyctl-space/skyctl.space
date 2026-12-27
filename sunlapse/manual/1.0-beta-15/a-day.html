@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A day, from opening to the video: the SunLapse manual</title>
+<meta name="description" content="The manual of SunLapse 1.0 beta 15, which makes timelapses of the Sun, the Moon and planets.">
+<link rel="canonical" href="https://skyctl.space/sunlapse/manual/a-day.html">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0E0C0B">
+<link rel="icon" href="../../../img/sunlapse.png" type="image/png">
+<link rel="stylesheet" href="../../../site.css">
+<link rel="stylesheet" href="../manual.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="hd"><div class="w">
+  <a class="brand" href="../../../sunlapse/index.html"><img src="../../../img/sunlapse.svg" width="30" height="30" alt="">SunLapse</a>
+  <nav aria-label="Main"><a href="../index.html">Manual</a><a href="https://github.com/skyctl-space/sunlapse/releases/latest">Download</a><a href="https://github.com/skyctl-space/sunlapse">GitHub</a></nav>
+</div></header>
+<div class="w book">
+<nav class="chapters" aria-label="Chapters"><details open><summary>Chapters</summary>
+<p class="of">For version 1.0 beta 15. <a href="changes.html">Other versions</a></p>
+<h2>Start</h2><ul><li><a href="index.html">Overview</a></li><li><a href="first-timelapse.html">Your first timelapse</a></li><li><a href="features.html">What SunLapse can do</a></li></ul><h2>In detail</h2><ul><li><a href="a-day.html" aria-current="page">A day, from opening to the video</a><ul><li><a href="#a-day">A day</a></li><li><a href="#draft-and-frame">Draft and frame</a></li><li><a href="#removing-a-day">Removing a day</a></li><li><a href="#what-is-on-the-disk">What is on the disk</a></li><li><a href="#what-is-decided-for-you">What is decided for you</a></li></ul></li><li><a href="your-pictures.html">Your pictures and videos</a></li><li><a href="moon-planets-eclipses.html">The Moon, planets and eclipses</a></li><li><a href="alt-azimuth.html">Alt-azimuth mounts and field rotation</a></li><li><a href="frames.html">Frames, keys and the command line</a></li><li><a href="look.html">Look</a></li><li><a href="video.html">Video and copies</a></li><li><a href="files.html">Pictures for PixInsight and other programs</a></li><li><a href="measuring.html">Measuring</a></li><li><a href="settings.html">Settings, language and disk space</a></li></ul><h2>Behind it</h2><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="install.html">Installing SunLapse</a></li><li><a href="changes.html">What each version brought</a></li></ul>
+</details></nav>
+<main id="main">
+<p class="newer" id="newer" hidden></p>
+<h1>A day, from opening to the video</h1>
+
+<h2 id="a-day">A day<a class="here" href="#a-day" aria-label="Link to this part">#</a></h2>
+<p>You look first, then SunLapse works. Choose a day from the list and press <em>Open</em>. After some seconds you see a small, moving draft of the whole day, aligned and in color. On it you decide everything. Then one button makes the video, which takes about three minutes for 400 frames on a recent Mac and asks nothing more.</p>
+<p><strong>The path</strong> at the top has a station for each decision, each with its number and color. Go to them in any order, and back again whenever you like. None of them has to be visited.</p>
+<div class="wide" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Station</th>
+<th>What you decide there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stacks</td>
+<td>only for <a href="your-pictures.html#stacks-from-videos">days from videos</a>: how the videos are stacked</td>
+</tr>
+<tr>
+<td>Frames</td>
+<td>which frames go into the video</td>
+</tr>
+<tr>
+<td>Look</td>
+<td>sharpening and color</td>
+</tr>
+<tr>
+<td>Video</td>
+<td>its speed, copies in other sizes, and the frames as files</td>
+</tr>
+<tr>
+<td>Finished</td>
+<td>the finished video, and what was made with it</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The line below it</strong> says what to do now. At its right end, one bright button always leads on: to the next station, and from <em>Video</em> it makes the video. At its left end, <em>Back</em> leads back. Going back changes nothing. A button has the color of the station it leads to.</p>
+<p><strong>Show me,</strong> or <code>H</code>, explains the station you are at, with notes that point at the buttons. It opens by itself the first time you come to a station; any click closes it. <em>Help and keys</em> shows the whole way in four pictures.</p>
+<p><img alt="Look, with notes that point at the looks, the sliders, the frames to check, the buttons on the picture, and the ways back and on" src="../img/show-f701d971.jpg" width="2720" height="1800" loading="lazy" /></p>
+<p><em>Settings</em>, <em>Help in the window</em>, switches the line and the notes off. Then the button that makes the video is in the path.</p>
+<p><strong>Make the video</strong> makes everything that is missing, and later <em>Update the video</em> does the same. Beside it you see what that is, and how long each part takes. If you need no more decisions, <em>Make it now</em> starts it from any station before. After a change of a finished day, a dot marks the station where something is not in the video yet, and only what depends on it is made again.</p>
+<p><strong>While it works</strong> you can go on looking around, or open another day that was open before; a new one has to wait. What you change meanwhile goes into the next video. <em>Stop</em> keeps what is finished, and the next start goes on from there.</p>
+<p><strong>New pictures</strong> that were recorded since are told in the list of days. They are taken in when you open the day, or with <em>Take them in</em> while it is open.</p>
+<h2 id="draft-and-frame">Draft and frame<a class="here" href="#draft-and-frame" aria-label="Link to this part">#</a></h2>
+<p>While the day plays, you see the draft: small pictures, made in memory in about a minute for a long day. It plays roughly from the first seconds on. When you stop, the frame on the screen is made with every pixel, as it will be in the video. Judge motion, clouds and color on the draft, and detail and grain on the frame. The box at the top left of the picture says which one you see.</p>
+<h2 id="removing-a-day">Removing a day<a class="here" href="#removing-a-day" aria-label="Link to this part">#</a></h2>
+<p>The bin beside a day in the list moves everything SunLapse made of it to the Trash: its video, the adjustments, the working files, and the stacks it made from your videos. It says first how much that is. The pictures and videos you recorded stay where they are, so you can open the day again. A day from SkyCtl comes back to the list as a new one by itself, as long as its stacks are there.</p>
+<p>To get back only space, use <em>Free … on the disk</em> in <em>Finished</em>: the video and the adjustments stay.</p>
+<h2 id="what-is-on-the-disk">What is on the disk<a class="here" href="#what-is-on-the-disk" aria-label="Link to this part">#</a></h2>
+<p>Opening a day makes no pictures. After the video was made, the folder of the day holds:</p>
+<div class="wide" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Folder or file</th>
+<th>What is in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>blinked</code></td>
+<td>the good stacks, all the same way up, with even brightness</td>
+</tr>
+<tr>
+<td><code>aligned</code></td>
+<td>the same, aligned on the limb and cropped</td>
+</tr>
+<tr>
+<td><code>calibrated</code></td>
+<td>sharpened</td>
+</tr>
+<tr>
+<td><code>processed</code></td>
+<td>the final pictures, as JPEG</td>
+</tr>
+<tr>
+<td><code>SunLapse DATE full.mov</code></td>
+<td>the video, with every pixel of the pictures, HEVC</td>
+</tr>
+<tr>
+<td><code>SunLapse DATE 1080x1920.mp4</code>, <code>SunLapse DATE.gif</code> and the like</td>
+<td>the copies that you wanted</td>
+</tr>
+<tr>
+<td><code>SunLapse DATE web page</code></td>
+<td>a folder with the day as a web page, if you wanted it</td>
+</tr>
+<tr>
+<td><code>looks</code></td>
+<td>the versions of your adjustments</td>
+</tr>
+<tr>
+<td><code>session.json</code></td>
+<td>every decision and its reason</td>
+</tr>
+</tbody>
+</table></div>
+<p>If the work is interrupted, it goes on with the first frame that is not finished.</p>
+<p>On the command line, <code>sunlapse run 2026-12-22</code> makes a day at once, with the adjustments of the day you worked on last.</p>
+<p><strong>Each target of a date is a day of its own.</strong> The Sun is called like the date. Everything else that SkyCtl recorded has its name added: <code>sunlapse run "2026-12-24 Jupiter"</code>, or <code>sunlapse run 2026-12-24 --target jupiter</code>. A second camera on the Sun is <code>2026-12-22 Sun ASI533MC-Pro</code>.</p>
+<h2 id="what-is-decided-for-you">What is decided for you<a class="here" href="#what-is-decided-for-you" aria-label="Link to this part">#</a></h2>
+<ul>
+<li>Dark, dim and patchy frames are left out. Soft and noisy ones are kept, and marked. (Patchy ones are only looked for in SkyCtl's stacks.)</li>
+<li>A few frames are left out when the mount was bumped and keeping them would make the common picture much smaller.</li>
+<li>Frames may have different sizes, for example after you changed the camera's region. The picture is what the frames of the most common size share. A larger frame is used, and one that is too small for that is left out. <em>Take back</em> in <em>Frames</em> uses those too, and the whole video gets as small as they are.</li>
+<li>Frames after the meridian flip are turned by 180 degrees.</li>
+<li>If the whole Sun is in the picture and it turns over the day, every frame is <a href="alt-azimuth.html#alt-azimuth-mounts">turned back</a>.</li>
+</ul>
+<p><code>sunlapse status 2026-12-22</code> lists what was left out or marked, and why.</p>
+<nav class="steps" aria-label="Next chapter"><a class="back" href="features.html"><span>Before</span>What SunLapse can do</a><a class="on" href="your-pictures.html"><span>Next</span>Your pictures and videos</a></nav>
+</main>
+</div>
+<footer class="ft"><div class="w">
+  <nav aria-label="Pages"><a href="../../../index.html">skyctl.space</a><a href="../../../sunlapse/index.html">SunLapse</a><a href="https://github.com/skyctl-space/sunlapse/issues">Report a problem</a></nav>
+</div></footer>
+<script>
+// a small screen begins with the list of chapters closed
+if (matchMedia('(max-width:899px)').matches) document.querySelector('.chapters details').open = false;
+fetch('../versions.json').then(r => r.json()).then(all => {
+  if (all[0].folder === '1.0-beta-15') return;
+  const p = document.getElementById('newer'), a = document.createElement('a');
+  a.href = '../index.html'; a.textContent = `The newest is ${all[0].name}`;
+  p.append('This is the manual of version 1.0 beta 15. ', a, '.'); p.hidden = false;
+}).catch(() => {});
+</script>
+</body>
+</html>

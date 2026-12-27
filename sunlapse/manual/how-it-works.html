@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>How it works: the SunLapse manual</title>
-<meta name="description" content="The manual of SunLapse 1.0 beta 14, which makes timelapses of the Sun, the Moon and planets.">
+<meta name="description" content="The manual of SunLapse 1.0 beta 15, which makes timelapses of the Sun, the Moon and planets.">
 <link rel="canonical" href="https://skyctl.space/sunlapse/manual/how-it-works.html">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0E0C0B">
@@ -19,7 +19,7 @@
 </div></header>
 <div class="w book">
 <nav class="chapters" aria-label="Chapters"><details open><summary>Chapters</summary>
-<p class="of">For version 1.0 beta 14. <a href="changes.html">Other versions</a></p>
+<p class="of">For version 1.0 beta 15. <a href="changes.html">Other versions</a></p>
 <h2>Start</h2><ul><li><a href="index.html">Overview</a></li><li><a href="first-timelapse.html">Your first timelapse</a></li><li><a href="features.html">What SunLapse can do</a></li></ul><h2>In detail</h2><ul><li><a href="a-day.html">A day, from opening to the video</a></li><li><a href="your-pictures.html">Your pictures and videos</a></li><li><a href="moon-planets-eclipses.html">The Moon, planets and eclipses</a></li><li><a href="alt-azimuth.html">Alt-azimuth mounts and field rotation</a></li><li><a href="frames.html">Frames, keys and the command line</a></li><li><a href="look.html">Look</a></li><li><a href="video.html">Video and copies</a></li><li><a href="files.html">Pictures for PixInsight and other programs</a></li><li><a href="measuring.html">Measuring</a></li><li><a href="settings.html">Settings, language and disk space</a></li></ul><h2>Behind it</h2><ul><li><a href="how-it-works.html" aria-current="page">How it works</a><ul><li><a href="#stacking-videos">Stacking videos</a></li><li><a href="#judging-the-frames">Judging the frames</a></li><li><a href="#even-brightness">Even brightness</a></li><li><a href="#adding-exposures">Adding exposures</a></li><li><a href="#aligning">Aligning</a></li><li><a href="#turning">Turning</a></li><li><a href="#colors-that-the-air-pulled-apart">Colors that the air pulled apart</a></li><li><a href="#averaging-a-planet-with-its-neighbors">Averaging a planet with its neighbors</a></li><li><a href="#noise">Noise</a></li><li><a href="#sharpening">Sharpening</a></li><li><a href="#outside-the-disc">Outside the disc</a></li><li><a href="#color">Color</a></li><li><a href="#video">Video</a></li><li><a href="#measuring">Measuring</a></li></ul></li><li><a href="install.html">Installing SunLapse</a></li><li><a href="changes.html">What each version brought</a></li></ul>
 </details></nav>
 <main id="main">
@@ -137,7 +137,7 @@
 <p><strong>The meridian flip</strong> is found in the pictures. Before and after each gap or jump, the frames are compared as they are and turned by half a circle; the better match counts.</p>
 <p><strong>Field rotation.</strong> On an alt-azimuth mount the Sun turns in the picture, by 100 degrees and more on a long summer day. SunLapse compares the discs of the whole day as globes. A turn around the line of sight is the field's, a turn around an axis across the picture is the Sun's own rotation, which stays in the video. No place, time zone or mount has to be known.</p>
 <ul>
-<li>It is taken back by itself if the whole disc is in the picture and the field turned by a degree or more. Then <em>Frames → All settings for frames</em> has the button to switch it off or on.</li>
+<li>It is taken back by itself if the whole disc is in the picture and the field turned by a degree or more. <em>Frames → All settings for frames → Field rotation</em> says what was measured, and switches it off or on.</li>
 <li>If only a part of the Sun is in the picture, it is measured but not taken back, because the frames would lose their corners. Marks and the grid of <em>Measure</em> follow it.</li>
 <li>For the Moon and planets it is not measured.</li>
 <li>It was right to 0.15 degrees on artificial days. We have no real one yet.</li>
@@ -180,7 +180,7 @@
 <h2 id="measuring">Measuring<a class="here" href="#measuring" aria-label="Link to this part">#</a></h2>
 <p>The edge from the alignment tells where the disc is and how large. The Sun's radius, its distance on that day and its inclination give kilometers, areas and places on the globe. In H-alpha the edge lies a little higher than the official one, so lengths may be too small by up to half a percent. <a href="measuring.html">More about how exact it is</a>.</p>
 <hr />
-<p>Why each step is done this way, what was tried instead, and what was measured is in the <a href="https://github.com/skyctl-space/sunlapse/blob/v1.0.0-beta.14/docs/adr/README.md">decisions</a>.</p>
+<p>Why each step is done this way, what was tried instead, and what was measured is in the <a href="https://github.com/skyctl-space/sunlapse/blob/v1.0.0-beta.15/docs/adr/README.md">decisions</a>.</p>
 <nav class="steps" aria-label="Next chapter"><a class="back" href="settings.html"><span>Before</span>Settings, language and disk space</a><a class="on" href="install.html"><span>Next</span>Installing SunLapse</a></nav>
 </main>
 </div>
@@ -191,10 +191,10 @@
 // a small screen begins with the list of chapters closed
 if (matchMedia('(max-width:899px)').matches) document.querySelector('.chapters details').open = false;
 fetch('versions.json').then(r => r.json()).then(all => {
-  if (all[0].folder === '1.0-beta-14') return;
+  if (all[0].folder === '1.0-beta-15') return;
   const p = document.getElementById('newer'), a = document.createElement('a');
   a.href = 'index.html'; a.textContent = `The newest is ${all[0].name}`;
-  p.append('This is the manual of version 1.0 beta 14. ', a, '.'); p.hidden = false;
+  p.append('This is the manual of version 1.0 beta 15. ', a, '.'); p.hidden = false;
 }).catch(() => {});
 </script>
 </body>
