@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What SunLapse can do: the SunLapse manual</title>
+<meta name="description" content="The manual of SunLapse 1.0 beta 14, which makes timelapses of the Sun, the Moon and planets.">
+<link rel="canonical" href="https://skyctl.space/sunlapse/manual/features.html">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0E0C0B">
+<link rel="icon" href="../../img/sunlapse.png" type="image/png">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="hd"><div class="w">
+  <a class="brand" href="../../sunlapse/index.html"><img src="../../img/sunlapse.svg" width="30" height="30" alt="">SunLapse</a>
+  <nav aria-label="Main"><a href="index.html">Manual</a><a href="https://github.com/skyctl-space/sunlapse/releases/latest">Download</a><a href="https://github.com/skyctl-space/sunlapse">GitHub</a></nav>
+</div></header>
+<div class="w book">
+<nav class="chapters" aria-label="Chapters"><details open><summary>Chapters</summary>
+<p class="of">For version 1.0 beta 14. <a href="changes.html">Other versions</a></p>
+<h2>Start</h2><ul><li><a href="index.html">Overview</a></li><li><a href="first-timelapse.html">Your first timelapse</a></li><li><a href="features.html" aria-current="page">What SunLapse can do</a><ul><li><a href="#for-each-kind-of-picture">For each kind of picture</a></li><li><a href="#your-pictures">Your pictures</a></li><li><a href="#stacking-videos">Stacking videos</a></li><li><a href="#choosing-frames">Choosing frames</a></li><li><a href="#aligning-and-turning">Aligning and turning</a></li><li><a href="#the-look">The look</a></li><li><a href="#video-and-copies">Video and copies</a></li><li><a href="#files-for-other-programs">Files for other programs</a></li><li><a href="#measuring">Measuring</a></li><li><a href="#around-it">Around it</a></li></ul></li></ul><h2>In detail</h2><ul><li><a href="a-day.html">A day, from opening to the video</a></li><li><a href="your-pictures.html">Your pictures and videos</a></li><li><a href="moon-planets-eclipses.html">The Moon, planets and eclipses</a></li><li><a href="alt-azimuth.html">Alt-azimuth mounts and field rotation</a></li><li><a href="frames.html">Frames, keys and the command line</a></li><li><a href="look.html">Look</a></li><li><a href="video.html">Video and copies</a></li><li><a href="files.html">Pictures for PixInsight and other programs</a></li><li><a href="measuring.html">Measuring</a></li><li><a href="settings.html">Settings, language and disk space</a></li></ul><h2>Behind it</h2><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="install.html">Installing SunLapse</a></li><li><a href="changes.html">What each version brought</a></li></ul>
+</details></nav>
+<main id="main">
+<p class="newer" id="newer" hidden></p>
+<h1>What SunLapse can do</h1>
+<p>Every feature, and where you find it. <em>Frames → All settings for frames</em> means: go to the station <em>Frames</em>, and open <em>All settings for frames</em> at the bottom of the panel on the right.</p>
+<h2 id="for-each-kind-of-picture">For each kind of picture<a class="here" href="#for-each-kind-of-picture" aria-label="Link to this part">#</a></h2>
+<p>SunLapse guesses from the names of your files what they show. If it is wrong, change <em>Pictures of</em> in <em>Frames → All settings for frames</em>.</p>
+<div class="wide" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>Sun</th>
+<th>Moon</th>
+<th>Planets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aligned on</td>
+<td>its edge; in an eclipse, the part of it that is left</td>
+<td>the bright part of its edge</td>
+<td>the outline, with rings or a phase</td>
+</tr>
+<tr>
+<td>Only a part of it in the picture</td>
+<td>yes</td>
+<td>yes</td>
+<td>no, the whole planet</td>
+</tr>
+<tr>
+<td>A bad frame is found by comparing it with</td>
+<td>the whole day; in an eclipse, the frames around it</td>
+<td>the frames around it, so a lunar eclipse stays in</td>
+<td>the whole night</td>
+</tr>
+<tr>
+<td>Turned after the meridian flip</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Field rotation turned back</td>
+<td>yes, with the whole disc in the picture</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Colors that the air pulled apart</td>
+<td>laid on each other</td>
+<td>laid on each other</td>
+<td>laid on each other</td>
+</tr>
+<tr>
+<td>White balance by itself</td>
+<td>gray</td>
+<td>gray</td>
+<td>the planet's published color</td>
+</tr>
+<tr>
+<td>Averaged with the pictures before and after</td>
+<td>no, you want to see what changes</td>
+<td>no</td>
+<td>yes; for Jupiter and Mars with their rotation taken out</td>
+</tr>
+<tr>
+<td>Several exposures in one frame</td>
+<td>disc and prominences</td>
+<td>two or more, also in an eclipse</td>
+<td>not tried</td>
+</tr>
+<tr>
+<td>Faint parts on their own</td>
+<td><em>Outside the disc</em>, <em>Prominences</em></td>
+<td><em>Lift the dark</em></td>
+<td><em>Lift the dark</em></td>
+</tr>
+<tr>
+<td>Looks to start with</td>
+<td>H-alpha orange, red, gold, calcium blue, gray</td>
+<td>natural, softer, crisper, more color</td>
+<td>natural, softer, crisper, more color</td>
+</tr>
+<tr>
+<td>Stacks from SER videos (Mac, Linux)</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Measuring, Earth for scale</td>
+<td>yes</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Video, copies, files for other programs</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>The looks are for monochrome pictures of the Sun. In color, the Sun has the same ones as the Moon and the planets. <em>More color</em> is only there for pictures in color.</p>
+<p><strong>How well tried is it?</strong> The Sun has been used the most, by far. Planets were tried on Jupiter and Saturn, the Moon on one evening, an eclipse of the Sun on the one of 14 October 2023. Eclipses of the Moon and the field rotation were only tried on artificial pictures.</p>
+<h2 id="your-pictures">Your pictures<a class="here" href="#your-pictures" aria-label="Link to this part">#</a></h2>
+<div class="wide" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Where</th>
+<th>Since</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Days that SkyCtl recorded, found by themselves on every connected drive</td>
+<td>the list of days</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>A folder of FITS, TIFF or PNG stacks from any other program</td>
+<td><em>Open a folder of pictures or videos…</em></td>
+<td>beta 2</td>
+</tr>
+<tr>
+<td>Single raw frames of a color camera get their colors</td>
+<td>by itself, if the header names the pattern</td>
+<td>beta 8</td>
+</tr>
+<tr>
+<td>A folder of SER videos: look first, then stack only what you keep</td>
+<td><em>Open a folder of pictures or videos…</em></td>
+<td>beta 5</td>
+</tr>
+<tr>
+<td>Order by the time in the file or in its name, by name, or by the date</td>
+<td><em>Frames → All settings for frames → Sorted by</em></td>
+<td>beta 2</td>
+</tr>
+<tr>
+<td>Several exposures put together to one frame</td>
+<td>by itself, for recordings of SkyCtl</td>
+<td>beta 5</td>
+</tr>
+<tr>
+<td>Frames of different sizes in one day</td>
+<td>by itself; <em>Take back</em> uses the small ones, too</td>
+<td>beta 5</td>
+</tr>
+<tr>
+<td>Copies of SkyCtl's data on another drive</td>
+<td><em>Settings → Add a folder…</em></td>
+<td>beta 5</td>
+</tr>
+<tr>
+<td>Pictures that came in since</td>
+<td><em>Take them in</em>, or open the day again</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>Remove a day; your recordings stay</td>
+<td>the bin beside it in the list</td>
+<td>beta 14</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="your-pictures.html#stacks-of-other-programs">Which files work</a> · <a href="your-pictures.html#several-exposures">Several exposures</a></p>
+<h2 id="stacking-videos">Stacking videos<a class="here" href="#stacking-videos" aria-label="Link to this part">#</a></h2>
+<p>On a Mac and on Linux. The station <em>Stacks</em> is there for days from videos.</p>
+<div class="wide" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Where</th>
+<th>Since</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A rough picture of every video in seconds</td>
+<td>by itself</td>
+<td>beta 7</td>
+</tr>
+<tr>
+<td>How many of a video's pictures are put together</td>
+<td><em>Stacks</em></td>
+<td>beta 5</td>
+</tr>
+<tr>
+<td>The whole picture, or small patches that are aligned on their own</td>
+<td><em>Stacks → All 12 ways</em></td>
+<td>beta 5</td>
+</tr>
+<tr>
+<td>The best way for your night, measured</td>
+<td><em>Stacks → All 12 ways → Find out which is best</em></td>
+<td>beta 5</td>
+</tr>
+<tr>
+<td>A trial stack of the video on the screen</td>
+<td><em>Stacks → Stack each video I stop at</em>, or <em>Stack this video</em> on the picture</td>
+<td>beta 7</td>
+</tr>
+<tr>
+<td>The same videos stacked in another way, as a second day</td>
+<td><em>Frames → All settings for frames → Stack the videos again…</em></td>
+<td>beta 5</td>
+</tr>
+<tr>
+<td>A dark from SkyCtl's folder</td>
+<td>by itself, if one fits exactly</td>
+<td>beta 5</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="your-pictures.html#stacks-from-videos">Stacks from videos</a> · <a href="how-it-works.html#stacking-videos">How it works</a></p>
+<h2 id="choosing-frames">Choosing frames<a class="here" href="#choosing-frames" aria-label="Link to this part">#</a></h2>
+<div class="wide" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Where</th>
+<th>Since</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dark, dim and patchy frames are left out, each with its reason</td>
+<td><em>Frames</em></td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>Soft and grainy frames are marked, for you to decide</td>
+<td><em>Frames</em>; <code>N</code> goes to the next one</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>Leave out a frame, or a stretch of time</td>
+<td><code>X</code>; drag with Shift on the line of the day</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>See how sharp every frame is</td>
+<td>the line of the day</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>Frames left out because the mount was bumped, and the picture that this gains</td>
+<td><em>Frames</em>; <em>Align again for … more picture</em></td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>Sharpest, typical and poorest frame</td>
+<td><code>S</code>, or <em>Look → Check it on</em></td>
+<td>beta 7</td>
+</tr>
+<tr>
+<td>Find faint tiles and smudges</td>
+<td><code>C</code>, or the menu at the top right of the picture</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>Undo</td>
+<td>Cmd + Z, Ctrl + Z on Windows and Linux</td>
+<td>0.1</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="frames.html#frames">Frames</a></p>
+<h2 id="aligning-and-turning">Aligning and turning<a class="here" href="#aligning-and-turning" aria-label="Link to this part">#</a></h2>
+<p>These are done by themselves. <em>Frames → What SunLapse worked out</em> tells what was found.</p>
+<div class="wide" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Where to change it</th>
+<th>Since</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aligned to a fraction of a pixel, and cropped to what all frames share</td>
+<td><em>Frames → All settings for frames → Pictures of</em></td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>The meridian flip is found in the pictures</td>
+<td>on the command line, <code>--orient</code> and <code>--rotate-after</code></td>
+<td>0.1</td>
+</tr>
+<tr>
+<td><strong>Field rotation</strong> of an alt-azimuth mount turned back</td>
+<td><em>Frames → All settings for frames → Let it turn, as recorded</em> or <em>Turn every frame back</em>. The button is there when the field turned by a degree or more and the whole disc is in the picture. On the command line, <code>--derotate</code></td>
+<td>beta 1</td>
+</tr>
+<tr>
+<td><strong>Rotation of Jupiter and Mars</strong> taken out while averaging</td>
+<td><em>Frames → All settings for frames → Average with neighbors</em></td>
+<td>beta 5</td>
+</tr>
+<tr>
+<td>Red and blue laid on green</td>
+<td><em>Frames → All settings for frames → Leave them as recorded</em> or <em>Lay them on each other</em></td>
+<td>beta 5</td>
+</tr>
+<tr>
+<td>A small Sun or Moon in a large sky is framed</td>
+<td><em>Frames → All settings for frames → Use the whole pictures</em></td>
+<td>beta 8</td>
+</tr>
+<tr>
+<td>Even brightness through the day</td>
+<td>by itself</td>
+<td>0.1</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="alt-azimuth.html#alt-azimuth-mounts">Alt-azimuth mounts</a> · <a href="how-it-works.html#aligning">How it works</a></p>
+<h2 id="the-look">The look<a class="here" href="#the-look" aria-label="Link to this part">#</a></h2>
+<p>Five sliders in <em>Look</em> change everything that most days need. The rest is in <em>Look → All settings for the look</em>.</p>
+<div class="wide" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Where</th>
+<th>Since</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Looks to start with, shown on your own day</td>
+<td><em>Look → Start with a look</em></td>
+<td>beta 7</td>
+</tr>
+<tr>
+<td>Sliders: Prominences, Detail, Less grain, Brightness, Color</td>
+<td><em>Look</em></td>
+<td>beta 7</td>
+</tr>
+<tr>
+<td>Noise reduction</td>
+<td><em>Noise</em></td>
+<td>beta 5</td>
+</tr>
+<tr>
+<td>Deconvolution, without rings around white places</td>
+<td><em>Deconvolution</em></td>
+<td>beta 1</td>
+</tr>
+<tr>
+<td>Wavelets in six sizes, each with a strength and a noise limit</td>
+<td><em>Wavelets</em></td>
+<td>beta 5</td>
+</tr>
+<tr>
+<td>Unsharp masks, one after the other, each also with another amount in the dark</td>
+<td><em>Unsharp masks</em></td>
+<td>beta 1</td>
+</tr>
+<tr>
+<td>Tone curve</td>
+<td><em>Tone curve</em></td>
+<td>beta 1</td>
+</tr>
+<tr>
+<td>Sharpening and brightness of their own for the prominences and the sky</td>
+<td><em>Outside the disc</em></td>
+<td>beta 5</td>
+</tr>
+<tr>
+<td>Shadows of an eclipse or of the Moon</td>
+<td><em>Tone curve → Lift the dark</em></td>
+<td>beta 5</td>
+</tr>
+<tr>
+<td>White balance, black sky, saturation</td>
+<td><em>White balance</em>, <em>Black sky</em>, <em>Saturation</em></td>
+<td>beta 3</td>
+</tr>
+<tr>
+<td>Curves for red, green, blue, all three, and the saturation</td>
+<td><em>Color curves</em></td>
+<td>beta 1</td>
+</tr>
+<tr>
+<td>Local contrast, in several sizes</td>
+<td><em>Local contrast</em></td>
+<td>beta 1</td>
+</tr>
+<tr>
+<td>A process icon of PixInsight makes the color, or goes on from it</td>
+<td><em>Color it with your own PixInsight process…</em></td>
+<td>beta 3</td>
+</tr>
+<tr>
+<td>Settings files: save them, take them over, also from ImPPG</td>
+<td><em>Show the file</em>, <em>Import…</em></td>
+<td>beta 1</td>
+</tr>
+<tr>
+<td>Compare with the video, side by side with a line to drag</td>
+<td><em>Old</em>, <em>Split</em>, <em>New</em> on the picture; hold <code>B</code></td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>The look of an earlier video</td>
+<td><em>Look → Earlier looks</em></td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>Every pixel while you adjust, only where you look</td>
+<td><em>Closer</em>, <code>Z</code>, or a double click</td>
+<td>beta 9</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="look.html">Look</a> · <a href="how-it-works.html#sharpening">How it works</a></p>
+<h2 id="video-and-copies">Video and copies<a class="here" href="#video-and-copies" aria-label="Link to this part">#</a></h2>
+<div class="wide" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Where</th>
+<th>Since</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The full video: every frame, every pixel, HEVC with 10 bits</td>
+<td><em>Make the video</em></td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>How fast the day goes by, 1 to 60 frames a second</td>
+<td><em>Video → Speed</em>, and one of its own for each copy</td>
+<td>beta 4</td>
+</tr>
+<tr>
+<td>Copies for a phone (1080 × 1920), a post (1080 × 1350), square (1080 × 1080), wide (1920 × 1080), 4K (3840 × 2160), or any size</td>
+<td><em>Video → Make copies, too</em></td>
+<td>beta 1</td>
+</tr>
+<tr>
+<td>Choose the part of the picture, and zoom</td>
+<td>drag the bright frame on the picture</td>
+<td>beta 1</td>
+</tr>
+<tr>
+<td>Your logo, with any size, place and opacity</td>
+<td><em>My logo on it</em></td>
+<td>beta 1</td>
+</tr>
+<tr>
+<td>A GIF that fits the megabytes you allow</td>
+<td><em>Video → GIF</em></td>
+<td>beta 9</td>
+</tr>
+<tr>
+<td>A web page with a line of the day to drag through, for your own site</td>
+<td><em>Video → Web page</em></td>
+<td>beta 13</td>
+</tr>
+<tr>
+<td>Its times as recorded, in UTC, in any time zone, or in the visitor's</td>
+<td><em>Web page → Times</em></td>
+<td>beta 13</td>
+</tr>
+<tr>
+<td>Everything in one run, and later only what changed</td>
+<td><em>Update the video</em></td>
+<td>beta 7</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="video.html">Video and copies</a></p>
+<h2 id="files-for-other-programs">Files for other programs<a class="here" href="#files-for-other-programs" aria-label="Link to this part">#</a></h2>
+<div class="wide" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Where</th>
+<th>Since</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All frames as files: aligned and linear, sharpened, or finished</td>
+<td><em>Video → All … frames as files</em></td>
+<td>beta 6</td>
+</tr>
+<tr>
+<td>FITS with 32 bits and all headers, or TIFF with 16 bits; finished ones also PNG or JPEG</td>
+<td>the same</td>
+<td>beta 6</td>
+</tr>
+<tr>
+<td>One frame, opened in PixInsight, Siril or a program of your choice</td>
+<td><em>Frame to …</em> on the picture; no video is needed</td>
+<td>beta 7</td>
+</tr>
+<tr>
+<td>Which program that is</td>
+<td><em>Settings → Open pictures with</em></td>
+<td>beta 7</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="files.html">Pictures for PixInsight and other programs</a></p>
+<h2 id="measuring">Measuring<a class="here" href="#measuring" aria-label="Link to this part">#</a></h2>
+<p>For the Sun and the Moon: <em>Measure</em> on the picture, or <code>M</code>, in <em>Look</em> and <em>Finished</em>. All of it since beta 7.</p>
+<div class="wide" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The Earth for scale, alone, with the Moon, or with the Moon at its distance</td>
+<td><em>Earth for scale</em></td>
+</tr>
+<tr>
+<td>Height of a prominence</td>
+<td><em>Height</em></td>
+</tr>
+<tr>
+<td>Length along the surface or straight across, and of a filament</td>
+<td><em>Distance</em>, <em>Path</em></td>
+</tr>
+<tr>
+<td>Area of a spot, in millionths of the visible half of the Sun and in Earths</td>
+<td><em>Area</em></td>
+</tr>
+<tr>
+<td>Latitude and longitude, a grid, arrows to north and east</td>
+<td><em>Place</em>, <em>Grid</em>, <em>Arrows</em>, after <em>Set north…</em></td>
+</tr>
+<tr>
+<td>Circles of height, a scale bar, the time</td>
+<td><em>Heights</em>, <em>Scale</em>, <em>Time</em></td>
+</tr>
+<tr>
+<td>Cover the disc in black, as in a telescope for the corona</td>
+<td><em>More</em></td>
+</tr>
+<tr>
+<td>All of it on a copy, a finished picture or a single frame</td>
+<td><em>With the measurements</em></td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="measuring.html">Measuring</a></p>
+<h2 id="around-it">Around it<a class="here" href="#around-it" aria-label="Link to this part">#</a></h2>
+<div class="wide" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Where</th>
+<th>Since</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What to do now, and one button that leads on</td>
+<td>the line under the path</td>
+<td>beta 7</td>
+</tr>
+<tr>
+<td>What is what on the screen</td>
+<td><em>Show me</em>, or <code>H</code></td>
+<td>beta 7</td>
+</tr>
+<tr>
+<td>Give back the space of the working files</td>
+<td><em>Finished → Free … on the disk</em></td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>New versions, installed when you say so</td>
+<td>the button <em>Get …</em> at the top; <em>Settings → New versions</em></td>
+<td>beta 1</td>
+</tr>
+<tr>
+<td>Test versions</td>
+<td><em>Settings → Also test versions</em></td>
+<td>beta 5</td>
+</tr>
+<tr>
+<td>English, Spanish and French</td>
+<td><em>Settings → Language</em>, or above the list of days</td>
+<td>beta 14</td>
+</tr>
+<tr>
+<td>Everything without the window</td>
+<td><a href="frames.html#on-the-command-line">the command line</a>, <code>sunlapse --help</code></td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>Mac with Apple silicon, Windows 10 and 11, Linux</td>
+<td><a href="install.html">Installing SunLapse</a></td>
+<td>Linux: beta 13</td>
+</tr>
+</tbody>
+</table></div>
+<nav class="steps" aria-label="Next chapter"><a class="back" href="first-timelapse.html"><span>Before</span>Your first timelapse</a><a class="on" href="a-day.html"><span>Next</span>A day, from opening to the video</a></nav>
+</main>
+</div>
+<footer class="ft"><div class="w">
+  <nav aria-label="Pages"><a href="../../index.html">skyctl.space</a><a href="../../sunlapse/index.html">SunLapse</a><a href="https://github.com/skyctl-space/sunlapse/issues">Report a problem</a></nav>
+</div></footer>
+<script>
+// a small screen begins with the list of chapters closed
+if (matchMedia('(max-width:899px)').matches) document.querySelector('.chapters details').open = false;
+fetch('versions.json').then(r => r.json()).then(all => {
+  if (all[0].folder === '1.0-beta-14') return;
+  const p = document.getElementById('newer'), a = document.createElement('a');
+  a.href = 'index.html'; a.textContent = `The newest is ${all[0].name}`;
+  p.append('This is the manual of version 1.0 beta 14. ', a, '.'); p.hidden = false;
+}).catch(() => {});
+</script>
+</body>
+</html>

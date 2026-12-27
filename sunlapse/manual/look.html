@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Look: the SunLapse manual</title>
+<meta name="description" content="The manual of SunLapse 1.0 beta 14, which makes timelapses of the Sun, the Moon and planets.">
+<link rel="canonical" href="https://skyctl.space/sunlapse/manual/look.html">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0E0C0B">
+<link rel="icon" href="../../img/sunlapse.png" type="image/png">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="hd"><div class="w">
+  <a class="brand" href="../../sunlapse/index.html"><img src="../../img/sunlapse.svg" width="30" height="30" alt="">SunLapse</a>
+  <nav aria-label="Main"><a href="index.html">Manual</a><a href="https://github.com/skyctl-space/sunlapse/releases/latest">Download</a><a href="https://github.com/skyctl-space/sunlapse">GitHub</a></nav>
+</div></header>
+<div class="w book">
+<nav class="chapters" aria-label="Chapters"><details open><summary>Chapters</summary>
+<p class="of">For version 1.0 beta 14. <a href="changes.html">Other versions</a></p>
+<h2>Start</h2><ul><li><a href="index.html">Overview</a></li><li><a href="first-timelapse.html">Your first timelapse</a></li><li><a href="features.html">What SunLapse can do</a></li></ul><h2>In detail</h2><ul><li><a href="a-day.html">A day, from opening to the video</a></li><li><a href="your-pictures.html">Your pictures and videos</a></li><li><a href="moon-planets-eclipses.html">The Moon, planets and eclipses</a></li><li><a href="alt-azimuth.html">Alt-azimuth mounts and field rotation</a></li><li><a href="frames.html">Frames, keys and the command line</a></li><li><a href="look.html" aria-current="page">Look</a><ul><li><a href="#sharpening">Sharpening</a></li><li><a href="#color">Color</a></li><li><a href="#color-with-pixinsight">Color with PixInsight</a></li><li><a href="#curves">Curves</a></li><li><a href="#comparing-and-going-back">Comparing, and going back</a></li><li><a href="#bringing-settings-along">Bringing settings along</a></li></ul></li><li><a href="video.html">Video and copies</a></li><li><a href="files.html">Pictures for PixInsight and other programs</a></li><li><a href="measuring.html">Measuring</a></li><li><a href="settings.html">Settings, language and disk space</a></li></ul><h2>Behind it</h2><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="install.html">Installing SunLapse</a></li><li><a href="changes.html">What each version brought</a></li></ul>
+</details></nav>
+<main id="main">
+<p class="newer" id="newer" hidden></p>
+<h1>Look</h1>
+<p><strong>Start with a look:</strong> the small pictures show your own day with each of them. <em>As last time</em> has the settings of the last day <a href="moon-planets-eclipses.html">of the same kind</a>.</p>
+<p><strong>Then move the sliders</strong> until you like it. In their middle they leave the look as it is, and a double click brings them back there. A slider that would do nothing on this day is not shown.</p>
+<div class="wide" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Slider</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prominences</td>
+<td>what is outside the disc, on its own. With one exposure they get grainy when they are made much brighter</td>
+</tr>
+<tr>
+<td>Detail</td>
+<td>how much is sharpened</td>
+</tr>
+<tr>
+<td>Less grain</td>
+<td>averages places that look the same, before anything is sharpened</td>
+</tr>
+<tr>
+<td>Brightness</td>
+<td>of the finished picture</td>
+</tr>
+<tr>
+<td>Color</td>
+<td>how strong the colors are</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Check it on</strong> has the sharpest frame, a typical one and the poorest (<code>S</code> goes through them). What is right for the sharpest may be too much for the others. Look at every pixel (<code>Z</code>) for the detail, and press play to see the whole day with it.</p>
+<p>Everything is saved by itself, and Cmd + Z takes back one change at a time.</p>
+<p><strong>Every single setting</strong> is in <em>All settings for the look</em>, at the bottom of the panel. The rest of this chapter is about those. If you change one of them, your look is called <em>Own settings</em>, and the sliders stay where they are. Only a slider that works on the same setting begins at its middle again; what it did is kept.</p>
+<h2 id="sharpening">Sharpening<a class="here" href="#sharpening" aria-label="Link to this part">#</a></h2>
+<div class="wide" tabindex="0" role="region" aria-label="Table"><table>
+
+<tbody>
+<tr>
+<td>Noise</td>
+<td><em>Reduction</em> averages places that look the same, before anything is sharpened. 1 to 2 is usual; more takes fine detail along. On the Sun, 1 takes the grain out and leaves the fibrils</td>
+</tr>
+<tr>
+<td>Deconvolution</td>
+<td>takes out blur. <em>Sigma</em> is its width in pixels, <em>Iterations</em> how far it goes. If it seems to do nothing, the blur is wider than <em>Sigma</em>. Fine lines beside dark and bright bands mean too many iterations. <em>Prevent ringing</em> avoids dark rims where the picture is fully white</td>
+</tr>
+<tr>
+<td>Unsharp masks</td>
+<td>bring out details of the size <em>Sigma</em>. An <em>Amount</em> of 1 does nothing. <em>Other amount in the dark</em> is for prominences and the sky: below the <em>Limit</em> the other amount is used, and <em>Transition</em> is how gradual that is</td>
+</tr>
+<tr>
+<td>Wavelets</td>
+<td>make details stronger or weaker by their size, from 1 pixel to 32. A <em>Strength</em> of 1 does nothing. The <em>Noise limit</em> holds back what is as faint as the noise, best only in the two smallest sizes. On the Sun the unsharp masks do nearly the same: use one or the other. <em>Protect the edge</em> avoids a dark ring around the disc and a bright rim in it</td>
+</tr>
+<tr>
+<td>Tone curve</td>
+<td>what brightness becomes which. If it falls on the right, the disc is shown inverted</td>
+</tr>
+<tr>
+<td>Brightness before sharpening</td>
+<td>gives the darkest and the brightest pixel of every frame the same values. Usually not needed, because the frames have an even brightness already</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Outside the disc</strong> (Sun) gives the prominences and the sky their own sharpening and brightness; everything else then changes only the disc. It works for every day, also with a single exposure. <em>Show</em> has only the disc or only the outside on the screen while you adjust. The video always has both.</p>
+<div class="wide" tabindex="0" role="region" aria-label="Table"><table>
+
+<tbody>
+<tr>
+<td>Brightness</td>
+<td>how many times brighter than the disc the outside is shown</td>
+</tr>
+<tr>
+<td>Faint parts</td>
+<td>how much more the faintest parts are lightened than the bright ones</td>
+</tr>
+<tr>
+<td>Glow off</td>
+<td>how much of the glow around the disc is taken off</td>
+</tr>
+<tr>
+<td>Sigma, Iterations</td>
+<td>deconvolution, as for the disc. Start low: prominences are faint and get noisy sooner</td>
+</tr>
+<tr>
+<td>Detail size, Detail</td>
+<td>one unsharp mask. A <em>Detail</em> of 1 does nothing</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="color">Color<a class="here" href="#color" aria-label="Link to this part">#</a></h2>
+<div class="wide" tabindex="0" role="region" aria-label="Table"><table>
+
+<tbody>
+<tr>
+<td>White balance</td>
+<td>only for stacks in color: what red, green and blue are multiplied by. <em>Auto</em> gives a planet its published color, if its name is known, and otherwise takes out the green cast of the camera. Both are measured in all frames, and it is on for a new day. <em>As recorded</em> leaves the color alone</td>
+</tr>
+<tr>
+<td>Black sky</td>
+<td>only for stacks in color: takes off the light of the sky, which is not the same in red, green and blue</td>
+</tr>
+<tr>
+<td>Saturation</td>
+<td>only for stacks in color: 1 keeps the colors as strong as they are, 0 makes the picture gray</td>
+</tr>
+<tr>
+<td>Color curves</td>
+<td>one for each of red, green and blue, and one for all three after them. <em>Sat</em> is the saturation curve: how strong a color becomes for how strong it is. For a gray Sun, <em>Start from…</em> has a few colors to begin with, and changes only these curves</td>
+</tr>
+<tr>
+<td>Local contrast</td>
+<td>brings out faint structure of the size <em>Radius</em>. <em>Amount</em> is how much of it is mixed in; a lower <em>Limit</em> keeps noise down</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="color-with-pixinsight">Color with PixInsight<a class="here" href="#color-with-pixinsight" aria-label="Link to this part">#</a></h2>
+<p>If you have <a href="https://pixinsight.com">PixInsight</a>, a process icon of yours can run on every frame. Press <em>Color it with your own PixInsight process…</em> in <em>Look</em>. <em>Color with</em> has the choice:</p>
+<div class="wide" tabindex="0" role="region" aria-label="Table"><table>
+
+<tbody>
+<tr>
+<td>SunLapse</td>
+<td>the curves and the local contrast of the panel. Nothing else is needed</td>
+</tr>
+<tr>
+<td>PixInsight</td>
+<td>the icon gets the frame sharpened and gray, and makes the color. Stacks in color keep the color they were recorded with, without white balance</td>
+</tr>
+<tr>
+<td>Both</td>
+<td>the icon gets the frame in the color of the panel</td>
+</tr>
+</tbody>
+</table></div>
+<p>To make a process icon from what you did to one frame:</p>
+<ol>
+<li><em>Open in PixInsight</em> takes the frame there, as the icon will get it.</li>
+<li>Process it as you like. Work on the picture itself, not on a preview, and without masks: every frame comes alone.</li>
+<li>Right-click the picture and choose <em>Load History Explorer</em>. Drag the small triangle at the lower left of that window onto the workspace. This makes one icon with all your steps.</li>
+<li>In the menu, <em>Process</em>, <em>Process Icons</em>, <em>Save Process Icons</em>.</li>
+<li><em>Choose a process icon…</em> takes that file in SunLapse, and <em>Change…</em> another one later. If it has several icons, a menu lets you pick one. An icon called <code>sunlapse</code> is taken first.</li>
+</ol>
+<p>PixInsight is too slow to follow your hand, so the frame is shown without it. <em>Try on this frame</em> runs the icon on that one, in about 15 seconds. The run for the video uses it on all, at about two seconds a frame. SunLapse starts a PixInsight of its own for this and ends it afterwards; the one you have open is left alone.</p>
+<p>An icon made on a gray frame is for <em>PixInsight</em>, one made on a frame in color for <em>Both</em>.</p>
+<p>On the command line it is <code>sunlapse look 2026-12-22 --pixinsight icons.xpsm</code>, with <code>--icon NAME</code> for one of several and <code>--after-color</code> for <em>Both</em>. <code>--no-pixinsight</code> goes back.</p>
+<h2 id="curves">Curves<a class="here" href="#curves" aria-label="Link to this part">#</a></h2>
+<p>Drag a point, or click on a free place to add one. A double click or Delete removes it. The arrow keys move the point that was chosen last by a small step, with Shift by a larger one, and <em>In</em> and <em>Out</em> take exact numbers. Behind the curve is how often each brightness occurs, on a logarithmic scale; the dashed line is the curve that the video has. <em>Widen the dark part</em> only changes the drawing.</p>
+<h2 id="comparing-and-going-back">Comparing, and going back<a class="here" href="#comparing-and-going-back" aria-label="Link to this part">#</a></h2>
+<p>When a day has a video and you changed the look, the picture has the buttons <em>Old</em>, <em>Split</em> with a line to drag, and <em>New</em>. Hold B to see the look of the video for a moment.</p>
+<p><em>Earlier looks</em> lists those that a video of this day was made with. <em>Take it</em> uses one again. <em>Back to the start of this look</em> puts the sliders to their middle, and <em>Back to the look of the video</em> undoes all that is new.</p>
+<h2 id="bringing-settings-along">Bringing settings along<a class="here" href="#bringing-settings-along" aria-label="Link to this part">#</a></h2>
+<p>In <em>All settings for the look</em>, <em>Show the file</em> shows the settings in use, to give them to somebody or to keep them. <em>Import…</em> reads such a file.</p>
+<p>For the sharpening, <em>Import…</em> also takes a settings file of ImPPG (<code>.xml</code>). What cannot be taken over is listed.</p>
+<p>On the command line it is <code>sunlapse look 2026-12-22 --file settings.xml</code>, and <code>sunlapse look 2026-12-22</code> tells what is in use.</p>
+<nav class="steps" aria-label="Next chapter"><a class="back" href="frames.html"><span>Before</span>Frames, keys and the command line</a><a class="on" href="video.html"><span>Next</span>Video and copies</a></nav>
+</main>
+</div>
+<footer class="ft"><div class="w">
+  <nav aria-label="Pages"><a href="../../index.html">skyctl.space</a><a href="../../sunlapse/index.html">SunLapse</a><a href="https://github.com/skyctl-space/sunlapse/issues">Report a problem</a></nav>
+</div></footer>
+<script>
+// a small screen begins with the list of chapters closed
+if (matchMedia('(max-width:899px)').matches) document.querySelector('.chapters details').open = false;
+fetch('versions.json').then(r => r.json()).then(all => {
+  if (all[0].folder === '1.0-beta-14') return;
+  const p = document.getElementById('newer'), a = document.createElement('a');
+  a.href = 'index.html'; a.textContent = `The newest is ${all[0].name}`;
+  p.append('This is the manual of version 1.0 beta 14. ', a, '.'); p.hidden = false;
+}).catch(() => {});
+</script>
+</body>
+</html>

@@ -78,6 +78,21 @@
   .side.turn .say{order:2}
 }
 
+.all .lead{margin-top:16px}
+.kinds{display:grid;gap:36px;margin:44px 0 72px}
+.kinds ul,.tools ul{margin:0;padding:0;list-style:none}
+.kinds li{padding:11px 0;border-top:1px solid var(--rule);color:var(--mu)}
+.kinds h3{margin-bottom:14px;color:var(--sun)}
+.tools>div{display:grid;gap:14px;padding:30px 0;border-top:1px solid var(--rule)}
+.tools dd ul{display:grid;gap:16px 40px}
+.tools li{color:var(--mu)}
+.tools b{display:block;font-weight:600;color:var(--ink)}
+.tools dt a{font:500 1.4rem/1.2 var(--serif);letter-spacing:-.02em;text-decoration-color:var(--cl)}
+.tools dt a:hover{text-decoration-color:currentColor}
+.all .acts{margin-top:36px}
+@media (min-width:700px){.kinds{grid-template-columns:repeat(3,1fr);gap:40px}.tools dd ul{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.tools>div{grid-template-columns:15rem minmax(0,1fr);gap:40px}}
+
 .get{background:var(--band)}
 .get .w{display:grid;gap:40px}
 .get .say{display:grid;gap:22px;align-content:start}
@@ -92,7 +107,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="hd"><div class="w">
   <a class="brand" href="../"><img src="../img/skyctl.svg" width="30" height="30" alt="">skyctl.space</a>
-  <nav aria-label="Main"><a href="https://github.com/skyctl-space/sunlapse/blob/main/docs/walkthrough.md">Your first timelapse</a><a href="https://github.com/skyctl-space/sunlapse/blob/main/docs/guide.md">Guide</a><a href="https://github.com/skyctl-space/sunlapse">GitHub</a></nav>
+  <nav aria-label="Main"><a href="#features">Features</a><a href="manual/first-timelapse.html">Your first timelapse</a><a href="manual/index.html">Manual</a><a href="https://github.com/skyctl-space/sunlapse">GitHub</a></nav>
 </div></header>
 
 <main id="main">
@@ -100,7 +115,7 @@
   <div class="say">
     <img class="icon" src="../img/sunlapse.svg" width="84" height="84" alt="">
     <h1>A day on the Sun, in twenty seconds</h1>
-    <p class="lead">SunLapse makes a timelapse from a day of stacks of the Sun, and now also of the Moon or a planet. It leaves out the cloudy frames, aligns the others, sharpens and colors them the way you like, and makes the video.</p>
+    <p class="lead">SunLapse makes a timelapse from a day of stacks or videos: of the Sun, the Moon, an eclipse or a planet. It leaves out the cloudy frames, aligns the others, sharpens and colors them the way you like, and makes the video.</p>
     <div class="acts"><a class="btn" href="#get">Download SunLapse</a><a class="btn two" href="https://github.com/skyctl-space/sunlapse">Read the code</a></div>
     <p class="cap">Free and open source, in beta. For Mac, Windows and Linux.</p>
   </div>
@@ -139,7 +154,7 @@
 <section class="sec side"><div class="w">
   <div class="say">
     <h2>Choose a look, and all frames follow</h2>
-    <p>Start with a small picture of your own day in one of several colors, then move five sliders. The picture changes under your hand. Behind them is every single setting: deconvolution, wavelets, curves, local contrast.</p>
+    <p>Start with a small picture of your own day in one of several colors, then move five sliders. The picture changes under your hand. Behind them is <a href="manual/look.html">every single setting</a>: noise, deconvolution, wavelets, unsharp masks, curves, local contrast.</p>
     <p>Settings files of ImPPG can be imported. If you have PixInsight, one of your process icons can make the color. You need neither.</p>
   </div>
   <img src="../img/app-color.jpg" srcset="../img/app-color-1000.jpg 1000w, ../img/app-color.jpg 2000w" sizes="(min-width:1200px) 700px, 94vw" width="2000" height="1324" alt="Look: pictures of the day in six colors to start with, and sliders for prominences, detail, grain, brightness and color" loading="lazy">
@@ -153,7 +168,7 @@
     <figure><img src="../img/prom-own.jpg" width="760" height="620" alt="The same arch, brighter and with more threads, before a black sky with fine grain" loading="lazy"><figcaption><b>Its own setting outside the disc</b>The same single stack. The glow is gone and the threads of the arch come out, with some grain in the sky.</figcaption></figure>
     <figure><img src="../img/prom-two.jpg" width="760" height="620" alt="The same arch before a clean black sky" loading="lazy"><figcaption><b>With a longer exposure added</b>SkyCtl records it in turn with the disc, here 8 times longer. SunLapse puts both together.</figcaption></figure>
   </div>
-  <p class="cap after">8 December 2026, two stacks taken one after the other. The disc has the same settings in all three.</p>
+  <p class="cap after">8 December 2026, two stacks taken one after the other. The disc has the same settings in all three. <a href="manual/look.html#sharpening">How to do it</a></p>
 </div></section>
 
 <section class="sec jup" id="planets"><div class="w">
@@ -168,7 +183,7 @@
     <figure><img src="../img/jupiter-stack.jpg" width="760" height="760" alt="The same view without grain, and still soft" loading="lazy"><figcaption><b>Stacked</b>The sharpest 80 of them, laid on each other in small patches. On a Mac and on Linux, SunLapse can do this from your videos.</figcaption></figure>
     <figure><img src="../img/jupiter-finished.jpg" width="760" height="760" alt="The same view, sharp: two black shadows, brown belts with ragged edges, and small white ovals" loading="lazy"><figcaption><b>Finished</b>Colors laid on each other, averaged with the pictures before and after, and sharpened with deconvolution and wavelets.</figcaption></figure>
   </div>
-  <p class="cap after">The picture of 01:52:43. The first two have the brightness and color of the last, so that you can compare them.</p>
+  <p class="cap after">The picture of 01:52:43. The first two have the brightness and color of the last, so that you can compare them. <a href="manual/moon-planets-eclipses.html">More about planets</a></p>
 </div></section>
 
 <section class="sec side turn"><div class="w">
@@ -189,17 +204,99 @@
   <img src="../img/app-measure.jpg" srcset="../img/app-measure-1000.jpg 1000w, ../img/app-measure.jpg 2000w" sizes="(min-width:1200px) 700px, 94vw" width="2000" height="1324" alt="Measuring: the Earth beside a prominence that is 161 300 km high, and a scale" loading="lazy">
 </div></section>
 
+<section class="sec all" id="features"><div class="w">
+  <h2>Everything it does</h2>
+  <p class="lead">The Sun, the Moon and a planet each need something else. SunLapse sees what you recorded and starts with what suits it. You can change all of it.</p>
+  <div class="kinds">
+    <div><h3>The Sun</h3><ul>
+      <li>Aligned on its edge, also when only a part of the disc is in the picture</li>
+      <li>Prominences sharpened and brightened apart from the disc</li>
+      <li>In an eclipse, still aligned on the Sun and not on the Moon</li>
+      <li>Field rotation of an alt-azimuth mount turned back, while the Sun’s own rotation stays. So far only tried on artificial pictures</li>
+    </ul></div>
+    <div><h3>The Moon</h3><ul>
+      <li>Aligned on the bright part of its edge, in any phase</li>
+      <li>Clouds left out, but not the shadow of a lunar eclipse</li>
+      <li>Short and long exposures from SkyCtl put together</li>
+      <li>Dark parts lifted without burning out the bright ones</li>
+    </ul></div>
+    <div><h3>Planets</h3><ul>
+      <li>Aligned by their outline, with rings or a phase</li>
+      <li>Red and blue laid on green, where the air pulled them apart</li>
+      <li>Averaged with the pictures before and after, with the rotation of Jupiter and Mars taken out</li>
+      <li>White balance from the planet’s published color</li>
+    </ul></div>
+  </div>
+  <dl class="tools">
+    <div><dt><a href="manual/your-pictures.html#stacks-from-videos">Stacking videos</a></dt><dd><ul>
+      <li><b>Look first, stack later</b>A rough picture of every SER video in seconds. Only those you keep are stacked</li>
+      <li><b>In small patches</b>Each part of the picture is aligned on its own, or the picture as a whole</li>
+      <li><b>The best share of frames, measured</b>Twelve ways are tried on three of your videos</li>
+      <li><b>On a Mac and on Linux</b>With the stacker of SkyCtl</li>
+    </ul></dd></div>
+    <div><dt><a href="manual/frames.html">Picking frames</a></dt><dd><ul>
+      <li><b>Dark, dim and patchy ones are out</b>Each with its reason, and back with one click</li>
+      <li><b>Soft and grainy ones are marked</b>One key goes from one to the next</li>
+      <li><b>The day as a line</b>Shows how sharp each frame is. Drag over a cloud to leave it out</li>
+      <li><b>A bumped mount</b>A few frames are given up if all others get a larger picture</li>
+    </ul></dd></div>
+    <div><dt><a href="manual/how-it-works.html#aligning">Aligning and turning</a></dt><dd><ul>
+      <li><b>To a fraction of a pixel</b>With one radius for the whole day, so the disc stays where it is</li>
+      <li><b>The meridian flip</b>Found in the pictures, without a time or a mount to enter</li>
+      <li><b>Even brightness</b>The day does not flicker</li>
+      <li><b>A small Sun in a large sky</b>Framed by itself, larger and quicker</li>
+    </ul></dd></div>
+    <div><dt><a href="manual/look.html#sharpening">Sharpening</a></dt><dd><ul>
+      <li><b>Deconvolution</b>Lucy-Richardson, without dark rings around white places</li>
+      <li><b>Wavelets</b>Six sizes of detail, each with its strength and noise limit</li>
+      <li><b>Unsharp masks</b>One after the other, with another amount in the dark</li>
+      <li><b>Noise reduction</b>Non-local means, before anything is sharpened</li>
+      <li><b>Tone curve</b>With the histogram behind it</li>
+      <li><b>Your ImPPG settings</b>Can be imported and mean the same</li>
+    </ul></dd></div>
+    <div><dt><a href="manual/look.html#color">Color</a></dt><dd><ul>
+      <li><b>Looks to start with</b>H-alpha orange, red, gold, calcium blue or gray, shown on your own day</li>
+      <li><b>Curves</b>For red, green, blue, all three, and the saturation</li>
+      <li><b>Color cameras</b>White balance, black sky, and colors from raw frames</li>
+      <li><b>Local contrast</b>For faint structure, in several sizes</li>
+      <li><b>PixInsight, if you have it</b>One of your process icons can color every frame</li>
+    </ul></dd></div>
+    <div><dt><a href="manual/video.html">Video and copies</a></dt><dd><ul>
+      <li><b>The full video</b>Every frame and every pixel, HEVC with 10 bits, 1 to 60 frames a second</li>
+      <li><b>Any size</b>Phone, post, square, wide, 4K or your own, of the part you choose</li>
+      <li><b>GIF</b>Made to fit the megabytes you allow</li>
+      <li><b>Web page</b>With the line of the day to drag through, in any time zone</li>
+      <li><b>Your logo</b>Anywhere, in any size, as faint as you like</li>
+      <li><b>Only what changed</b>is made again when you change your mind</li>
+    </ul></dd></div>
+    <div><dt><a href="manual/files.html">For other programs</a></dt><dd><ul>
+      <li><b>All frames as files</b>Aligned and linear, sharpened, or finished</li>
+      <li><b>With their full depth</b>FITS with 32 bits and all headers, or TIFF with 16</li>
+      <li><b>One frame, one click</b>Opens in PixInsight, Siril or any other program</li>
+      <li><b>The command line</b>Makes a whole day without the window</li>
+    </ul></dd></div>
+    <div><dt><a href="manual/measuring.html">Measuring</a></dt><dd><ul>
+      <li><b>The Earth for scale</b>Alone, with the Moon, or with the Moon at its distance</li>
+      <li><b>Heights and lengths</b>Of prominences, and of filaments along the curved surface</li>
+      <li><b>Areas</b>Of spots, in millionths of the visible half and in Earths</li>
+      <li><b>A grid</b>With latitudes and longitudes, which turns with the Sun</li>
+    </ul></dd></div>
+  </dl>
+  <div class="acts"><a class="btn two" href="manual/features.html">Every feature, and where to find it</a><a class="btn two" href="manual/how-it-works.html">How it works</a></div>
+</div></section>
+
 <section class="sec get" id="get"><div class="w">
   <div class="say">
     <h2>Make one from your own day</h2>
     <div class="acts"><a class="btn" href="https://github.com/skyctl-space/sunlapse/releases/latest">Download for Mac, Windows or Linux</a></div>
-    <p class="mu">The download page has a <code>.dmg</code> for the Mac, an <code>.exe</code> for Windows, and for Linux a <code>.deb</code> and an <code>.AppImage</code>. None is signed with a paid certificate, so a Mac or Windows asks before it opens SunLapse the first time. <a href="https://github.com/skyctl-space/sunlapse/blob/main/docs/install.md">How to install it</a></p>
+    <p class="mu">The download page has a <code>.dmg</code> for the Mac, an <code>.exe</code> for Windows, and for Linux a <code>.deb</code> and an <code>.AppImage</code>. None is signed with a paid certificate, so a Mac or Windows asks before it opens SunLapse the first time. <a href="manual/install.html">How to install it</a></p>
   </div>
   <dl>
     <div><dt>Stacks</dt><dd>From SkyCtl, or a folder of FITS, TIFF or PNG files from any other program, monochrome or in color, or the raw frames of a color camera: with the edge of the Sun or the Moon in the picture, or a whole planet. On a Mac and on Linux also SER videos, which are stacked first</dd></div>
     <div><dt>Mac</dt><dd>Apple silicon, macOS 13 or later</dd></div>
     <div><dt>Windows</dt><dd>10 or 11</dd></div>
-    <div><dt>Linux</dt><dd>Intel or AMD processor, and a system from 2022 or later: Ubuntu 22.04, Debian 12, Mint 21, Fedora 36 or newer. This version is new and was only tried on virtual computers, so <a href="https://github.com/skyctl-space/sunlapse/issues">tell us</a> how it does on yours</dd></div>
+    <div><dt>Linux</dt><dd>Intel or AMD processor, and a system from 2022 or later: Ubuntu 22.04, Debian 12, Mint 21, Fedora 36 or newer. This version is new, and has been used on one real computer so far, so <a href="https://github.com/skyctl-space/sunlapse/issues">tell us</a> how it does on yours</dd></div>
+    <div><dt>Languages</dt><dd>English, Spanish and French. The manual is in English</dd></div>
     <div><dt>Disk</dt><dd>About 10 GB for a day of 400 stacks, most of which can be freed afterwards</dd></div>
     <div><dt>Price</dt><dd>None. MIT licence, and you can <a href="https://github.com/sponsors/ddompe">sponsor the work</a></dd></div>
   </dl>

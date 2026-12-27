@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Moon, planets and eclipses: the SunLapse manual</title>
+<meta name="description" content="The manual of SunLapse 1.0 beta 14, which makes timelapses of the Sun, the Moon and planets.">
+<link rel="canonical" href="https://skyctl.space/sunlapse/manual/moon-planets-eclipses.html">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0E0C0B">
+<link rel="icon" href="../../img/sunlapse.png" type="image/png">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="hd"><div class="w">
+  <a class="brand" href="../../sunlapse/index.html"><img src="../../img/sunlapse.svg" width="30" height="30" alt="">SunLapse</a>
+  <nav aria-label="Main"><a href="index.html">Manual</a><a href="https://github.com/skyctl-space/sunlapse/releases/latest">Download</a><a href="https://github.com/skyctl-space/sunlapse">GitHub</a></nav>
+</div></header>
+<div class="w book">
+<nav class="chapters" aria-label="Chapters"><details open><summary>Chapters</summary>
+<p class="of">For version 1.0 beta 14. <a href="changes.html">Other versions</a></p>
+<h2>Start</h2><ul><li><a href="index.html">Overview</a></li><li><a href="first-timelapse.html">Your first timelapse</a></li><li><a href="features.html">What SunLapse can do</a></li></ul><h2>In detail</h2><ul><li><a href="a-day.html">A day, from opening to the video</a></li><li><a href="your-pictures.html">Your pictures and videos</a></li><li><a href="moon-planets-eclipses.html" aria-current="page">The Moon, planets and eclipses</a></li><li><a href="alt-azimuth.html">Alt-azimuth mounts and field rotation</a></li><li><a href="frames.html">Frames, keys and the command line</a></li><li><a href="look.html">Look</a></li><li><a href="video.html">Video and copies</a></li><li><a href="files.html">Pictures for PixInsight and other programs</a></li><li><a href="measuring.html">Measuring</a></li><li><a href="settings.html">Settings, language and disk space</a></li></ul><h2>Behind it</h2><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="install.html">Installing SunLapse</a></li><li><a href="changes.html">What each version brought</a></li></ul>
+</details></nav>
+<main id="main">
+<p class="newer" id="newer" hidden></p>
+<h1>The Moon, planets and eclipses</h1>
+<p>What the pictures show is guessed from the names of the folder and the files, such as <code>Jup</code> or <code>moon</code>. If it is wrong, change <em>Pictures of</em> in <em>Frames</em>, <em>All settings for frames</em>. The pictures are then read again.</p>
+<div class="wide" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Pictures of</th>
+<th>Aligned on</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the Sun</td>
+<td>its edge</td>
+<td>An eclipse is noticed by itself: the Moon in front does not disturb the alignment. A frame is then compared with the ones around it, so a single cloud is left out, but not a long stretch of thin haze</td>
+</tr>
+<tr>
+<td>the Moon</td>
+<td>the bright part of its edge</td>
+<td>A frame is only compared with the ones around it. So clouds are left out, but not a lunar eclipse, and the shadow stays as dark as it was</td>
+</tr>
+<tr>
+<td>a planet</td>
+<td>its outline, with rings or a phase</td>
+<td>The whole planet has to be in every picture, at least 15 pixels wide</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A small Sun or Moon in a large sky,</strong> as with a short telescope, is framed for you: only the part around it is used. It is larger in the video, and everything is quicker. <em>All settings for frames</em> has a button for the whole pictures; on the command line it is <code>--whole true</code>.</p>
+<p>A new day of the Sun or the Moon starts with the settings of the last one of the same kind, or else with mild sharpening. So does a planet, if the one before was about as large in the picture. Otherwise a planet starts with settings made for its size:</p>
+<ul>
+<li><strong>The colors are laid on each other.</strong> The air makes a small spectrum of a low planet, with a red rim on one side and a blue one on the other. Red and blue are moved onto green in every frame. <em>All settings for frames</em> says by how much, with a button to leave them as recorded; on the command line it is <code>--join-colors false</code>.</li>
+<li><strong>The planet gets the color it has,</strong> if its name is in the folder, the file names or the header, such as <code>Jupiter</code> or <code>Sat</code>. The white balance is then worked out from its published color.</li>
+<li><strong>Each picture is averaged with its neighbors,</strong> up to a minute before and after it, if they are at most 50 seconds apart. This takes out noise, so you can sharpen more. Longer times take out more, but small spots and the shadow of a moon fade. The rotation of Jupiter and Mars is taken out first. <em>Average with neighbors</em> in <em>All settings for frames</em> has other times and <em>no</em>. The draft and the frame on the screen are averaged as well.</li>
+<li>
+<p><strong>It is sharpened more than the Sun.</strong> The tools are the same, but the blur of a planet is often several pixels wide, so the settings of a solar day do little. Noise is taken out first, then deconvolution, then wavelets.</p>
+</li>
+<li>
+<p><strong>Planets turn quickly.</strong> Each stack has to be short enough not to blur by itself: SunLapse does not take the rotation out.</p>
+</li>
+<li><strong>Exposures:</strong> keep one exposure for as long as you can. In a lunar eclipse a longer one is needed in the shadow; the video then jumps in brightness there.</li>
+</ul>
+<p>On the command line it is <code>sunlapse run --folder FOLDER --subject moon</code> (or <code>sun</code>, or <code>planet</code>).</p>
+<blockquote>
+<p>This was tried on real stacks of Saturn and Jupiter. Mars and Venus have a bright, hard edge that shows rings sooner: start with less deconvolution there. The Moon was tried on 62 stacks of one evening, with a part of its edge in the picture. An eclipse of the Sun was tried on the 734 raw color frames of one, of 14 October 2023; eclipses of the Moon only on drawn pictures. In an eclipse, clouds that cover only a part of the Sun are often not noticed: leave those frames out with <code>X</code>. Please <a href="https://github.com/skyctl-space/sunlapse/issues">tell</a> how it does with yours.</p>
+</blockquote>
+<nav class="steps" aria-label="Next chapter"><a class="back" href="your-pictures.html"><span>Before</span>Your pictures and videos</a><a class="on" href="alt-azimuth.html"><span>Next</span>Alt-azimuth mounts and field rotation</a></nav>
+</main>
+</div>
+<footer class="ft"><div class="w">
+  <nav aria-label="Pages"><a href="../../index.html">skyctl.space</a><a href="../../sunlapse/index.html">SunLapse</a><a href="https://github.com/skyctl-space/sunlapse/issues">Report a problem</a></nav>
+</div></footer>
+<script>
+// a small screen begins with the list of chapters closed
+if (matchMedia('(max-width:899px)').matches) document.querySelector('.chapters details').open = false;
+fetch('versions.json').then(r => r.json()).then(all => {
+  if (all[0].folder === '1.0-beta-14') return;
+  const p = document.getElementById('newer'), a = document.createElement('a');
+  a.href = 'index.html'; a.textContent = `The newest is ${all[0].name}`;
+  p.append('This is the manual of version 1.0 beta 14. ', a, '.'); p.hidden = false;
+}).catch(() => {});
+</script>
+</body>
+</html>

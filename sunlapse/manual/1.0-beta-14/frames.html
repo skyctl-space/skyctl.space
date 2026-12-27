@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Frames, keys and the command line: the SunLapse manual</title>
+<meta name="description" content="The manual of SunLapse 1.0 beta 14, which makes timelapses of the Sun, the Moon and planets.">
+<link rel="canonical" href="https://skyctl.space/sunlapse/manual/frames.html">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0E0C0B">
+<link rel="icon" href="../../../img/sunlapse.png" type="image/png">
+<link rel="stylesheet" href="../../../site.css">
+<link rel="stylesheet" href="../manual.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="hd"><div class="w">
+  <a class="brand" href="../../../sunlapse/index.html"><img src="../../../img/sunlapse.svg" width="30" height="30" alt="">SunLapse</a>
+  <nav aria-label="Main"><a href="../index.html">Manual</a><a href="https://github.com/skyctl-space/sunlapse/releases/latest">Download</a><a href="https://github.com/skyctl-space/sunlapse">GitHub</a></nav>
+</div></header>
+<div class="w book">
+<nav class="chapters" aria-label="Chapters"><details open><summary>Chapters</summary>
+<p class="of">For version 1.0 beta 14. <a href="changes.html">Other versions</a></p>
+<h2>Start</h2><ul><li><a href="index.html">Overview</a></li><li><a href="first-timelapse.html">Your first timelapse</a></li><li><a href="features.html">What SunLapse can do</a></li></ul><h2>In detail</h2><ul><li><a href="a-day.html">A day, from opening to the video</a></li><li><a href="your-pictures.html">Your pictures and videos</a></li><li><a href="moon-planets-eclipses.html">The Moon, planets and eclipses</a></li><li><a href="alt-azimuth.html">Alt-azimuth mounts and field rotation</a></li><li><a href="frames.html" aria-current="page">Frames, keys and the command line</a><ul><li><a href="#frames">Frames</a></li><li><a href="#on-the-command-line">On the command line</a></li></ul></li><li><a href="look.html">Look</a></li><li><a href="video.html">Video and copies</a></li><li><a href="files.html">Pictures for PixInsight and other programs</a></li><li><a href="measuring.html">Measuring</a></li><li><a href="settings.html">Settings, language and disk space</a></li></ul><h2>Behind it</h2><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="install.html">Installing SunLapse</a></li><li><a href="changes.html">What each version brought</a></li></ul>
+</details></nav>
+<main id="main">
+<p class="newer" id="newer" hidden></p>
+<h1>Frames, keys and the command line</h1>
+
+<h2 id="frames">Frames<a class="here" href="#frames" aria-label="Link to this part">#</a></h2>
+<p><em>Frames</em> lists what was left out for you, by its reason, and what looks worse than the others but is still in. Click on a small picture to go there. <em>Take back</em> does it for a whole group. For the doubtful ones there are <em>Leave them out</em> and <em>They are fine</em>.</p>
+<p><strong>Play the day</strong> and stop when something disturbs you. Then leave the frame out with <em>Leave out</em> or <code>X</code>. Drag with Shift over the time line to select a stretch, and leave it out as a whole.</p>
+<p><strong>The time line</strong> shows how sharp each frame is. A yellow dot is one to check, a red mark one that is left out.</p>
+<p><strong>What SunLapse worked out</strong> about the day is below the list, such as the meridian flip and the size of the picture. <em>All settings for frames</em> has what can be corrected.</p>
+<p>Taking back a frame in which the mount had moved makes the whole picture smaller, because all frames share it. The window tells how much. If the frames that are left out now would allow a larger picture, <em>Frames</em> offers it: <em>Align again for 3 % more picture</em>.</p>
+<p><strong>To look closer,</strong> press <em>Closer</em>, pinch on the trackpad, or turn the wheel with Cmd (Ctrl on Windows and Linux). Two fingers or dragging move the picture. A double click shows every pixel, and another one the whole picture. The place stays the same in every frame.</p>
+<p><strong>Adjusting while you look closer</strong> changes only what is on the screen, with every pixel, so it follows the slider quickly. The closer you are, the quicker it is. The rest of the picture follows when you let go.</p>
+<p><strong>What the picture shows</strong> can be changed at its top right: the finished frame, or an earlier step of it, also as it was recorded. <em>Faint tiles and smudges</em> shows these with much more contrast.</p>
+<div class="wide" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Space</td>
+<td>play, or stop</td>
+</tr>
+<tr>
+<td>Left, Right</td>
+<td>one frame back or on; with Shift, select</td>
+</tr>
+<tr>
+<td>Page keys</td>
+<td>ten frames back or on</td>
+</tr>
+<tr>
+<td>X</td>
+<td>leave the frame or the selection out, or take it back</td>
+</tr>
+<tr>
+<td>N, Shift + N</td>
+<td>the next problem, the one before</td>
+</tr>
+<tr>
+<td>S</td>
+<td>the sharpest, a typical and the poorest frame</td>
+</tr>
+<tr>
+<td>1 to 5</td>
+<td>the stations of the path</td>
+</tr>
+<tr>
+<td>H</td>
+<td>what is what on the screen</td>
+</tr>
+<tr>
+<td>Z, or a double click</td>
+<td>every pixel, or the whole picture</td>
+</tr>
+<tr>
+<td>+ and −</td>
+<td>closer, away</td>
+</tr>
+<tr>
+<td>0</td>
+<td>the whole picture</td>
+</tr>
+<tr>
+<td>B</td>
+<td>hold it to see the look of the video</td>
+</tr>
+<tr>
+<td>M</td>
+<td><a href="measuring.html">measure</a>, with the Earth for scale</td>
+</tr>
+<tr>
+<td>C</td>
+<td>faint tiles and smudges</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>clears the selection</td>
+</tr>
+<tr>
+<td>Up, Down</td>
+<td>in the list, from day to day; Return opens one</td>
+</tr>
+<tr>
+<td>Cmd + Z</td>
+<td>undo</td>
+</tr>
+<tr>
+<td>Cmd + Return</td>
+<td>make the video</td>
+</tr>
+<tr>
+<td>Cmd + ,</td>
+<td>the settings</td>
+</tr>
+</tbody>
+</table></div>
+<p>On Windows and Linux it is Ctrl instead of Cmd.</p>
+<h2 id="on-the-command-line">On the command line<a class="here" href="#on-the-command-line" aria-label="Link to this part">#</a></h2>
+<p>Look at the video, then change what you do not like and run the same command again. Only the stages that depend on the change are redone.</p>
+<pre><code>sunlapse discard 2026-12-22 --frame 134159            # one frame, by its local time
+sunlapse discard 2026-12-22 --frame 134159-135100     # a cloudy stretch
+sunlapse restore 2026-12-22 --frame 105923            # take one back
+sunlapse run 2026-12-22
+</code></pre>
+<p>Discarding only makes the video again, and so does restoring a frame that you discarded. Restoring one that was left out from the start begins at the alignment, because the crop depends on all frames. Your own verdicts are kept when the automatic ones are worked out again.</p>
+<p>Smudges and dust are not recognized, so those frames are yours to discard.</p>
+<nav class="steps" aria-label="Next chapter"><a class="back" href="alt-azimuth.html"><span>Before</span>Alt-azimuth mounts and field rotation</a><a class="on" href="look.html"><span>Next</span>Look</a></nav>
+</main>
+</div>
+<footer class="ft"><div class="w">
+  <nav aria-label="Pages"><a href="../../../index.html">skyctl.space</a><a href="../../../sunlapse/index.html">SunLapse</a><a href="https://github.com/skyctl-space/sunlapse/issues">Report a problem</a></nav>
+</div></footer>
+<script>
+// a small screen begins with the list of chapters closed
+if (matchMedia('(max-width:899px)').matches) document.querySelector('.chapters details').open = false;
+fetch('../versions.json').then(r => r.json()).then(all => {
+  if (all[0].folder === '1.0-beta-14') return;
+  const p = document.getElementById('newer'), a = document.createElement('a');
+  a.href = '../index.html'; a.textContent = `The newest is ${all[0].name}`;
+  p.append('This is the manual of version 1.0 beta 14. ', a, '.'); p.hidden = false;
+}).catch(() => {});
+</script>
+</body>
+</html>

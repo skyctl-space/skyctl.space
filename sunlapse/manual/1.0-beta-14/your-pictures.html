@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your pictures and videos: the SunLapse manual</title>
+<meta name="description" content="The manual of SunLapse 1.0 beta 14, which makes timelapses of the Sun, the Moon and planets.">
+<link rel="canonical" href="https://skyctl.space/sunlapse/manual/your-pictures.html">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0E0C0B">
+<link rel="icon" href="../../../img/sunlapse.png" type="image/png">
+<link rel="stylesheet" href="../../../site.css">
+<link rel="stylesheet" href="../manual.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="hd"><div class="w">
+  <a class="brand" href="../../../sunlapse/index.html"><img src="../../../img/sunlapse.svg" width="30" height="30" alt="">SunLapse</a>
+  <nav aria-label="Main"><a href="../index.html">Manual</a><a href="https://github.com/skyctl-space/sunlapse/releases/latest">Download</a><a href="https://github.com/skyctl-space/sunlapse">GitHub</a></nav>
+</div></header>
+<div class="w book">
+<nav class="chapters" aria-label="Chapters"><details open><summary>Chapters</summary>
+<p class="of">For version 1.0 beta 14. <a href="changes.html">Other versions</a></p>
+<h2>Start</h2><ul><li><a href="index.html">Overview</a></li><li><a href="first-timelapse.html">Your first timelapse</a></li><li><a href="features.html">What SunLapse can do</a></li></ul><h2>In detail</h2><ul><li><a href="a-day.html">A day, from opening to the video</a></li><li><a href="your-pictures.html" aria-current="page">Your pictures and videos</a><ul><li><a href="#stacks-of-other-programs">Stacks of other programs</a></li><li><a href="#stacks-from-videos">Stacks from videos</a></li><li><a href="#several-exposures">Several exposures</a></li></ul></li><li><a href="moon-planets-eclipses.html">The Moon, planets and eclipses</a></li><li><a href="alt-azimuth.html">Alt-azimuth mounts and field rotation</a></li><li><a href="frames.html">Frames, keys and the command line</a></li><li><a href="look.html">Look</a></li><li><a href="video.html">Video and copies</a></li><li><a href="files.html">Pictures for PixInsight and other programs</a></li><li><a href="measuring.html">Measuring</a></li><li><a href="settings.html">Settings, language and disk space</a></li></ul><h2>Behind it</h2><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="install.html">Installing SunLapse</a></li><li><a href="changes.html">What each version brought</a></li></ul>
+</details></nav>
+<main id="main">
+<p class="newer" id="newer" hidden></p>
+<h1>Your pictures and videos</h1>
+
+<h2 id="stacks-of-other-programs">Stacks of other programs<a class="here" href="#stacks-of-other-programs" aria-label="Link to this part">#</a></h2>
+<p><em>Open a folder of pictures or videos…</em>, in the list of days, takes a folder with the stacks of one day. It then stands in the list with the others, under the folder's name.</p>
+<ul>
+<li><strong>Files:</strong> FITS, TIFF or PNG with 8, 16 or 32 bits, all in the folder itself. Folders inside it are not looked at.</li>
+<li><strong>Monochrome or in color.</strong> A picture with three equal color planes counts as monochrome.</li>
+<li><strong>Single raw frames of a color camera</strong> get their colors, if the header of the FITS file names the pattern of the filters (<code>BAYERPAT</code>). When all pixels see the same, the picture stays monochrome, whatever the header says.</li>
+<li><strong>The edge of the Sun or the Moon has to be in the picture,</strong> because the frames are aligned on it; a planet has to be there as a whole. Close-ups of the surface do not work yet.</li>
+<li><strong>Not sharpened,</strong> if you have the choice, because that is done here. AutoStakkert's <code>_conv</code> copies are passed over when the plain ones are there too.</li>
+</ul>
+<p>In <em>Frames</em>, <em>All settings for frames</em>, <em>Files not used</em> lists what was passed over, and why.</p>
+<p><strong>The order</strong> can be changed there, too, with <em>Sorted by</em>:</p>
+<div class="wide" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Sorted by</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>time in the headers</td>
+<td><code>DATE-OBS</code> in FITS files. The best, taken when all have it</td>
+</tr>
+<tr>
+<td>time in the names</td>
+<td>such as <code>2026-12-22-1455_3</code> or <code>14_55_18</code>, taken when all have it</td>
+</tr>
+<tr>
+<td>name</td>
+<td>numbers count as numbers, so <code>sun_2</code> is before <code>sun_10</code></td>
+</tr>
+<tr>
+<td>date of the files</td>
+<td>never taken by itself: copying can give all files a new date</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sorted by name or by the files' dates, nothing is known about the time, so the frames are called <em>No. 1</em>, <em>No. 2</em> and so on, and count as evenly spaced. The meridian flip is found all the same. To take back the turning of the field of an <a href="alt-azimuth.html#alt-azimuth-mounts">alt-azimuth mount</a>, fill in the minutes between two pictures.</p>
+<p>On the command line:</p>
+<pre><code>sunlapse run --folder &quot;/Volumes/My Drive/2026-12-22/AS_P25&quot;                        # the first time
+sunlapse run --folder &quot;/Volumes/My Drive/Sun&quot; --sort name --minutes 1.5            # header, clock, name or file
+sunlapse run &quot;2026-12-22 AS_P25&quot;                                                   # later, by its name
+sunlapse discard &quot;Sun&quot; --frame 12-20                                               # numbered frames
+</code></pre>
+<blockquote>
+<p>This was not tried on files of many programs yet. If yours are not read, or in a wrong order, please <a href="https://github.com/skyctl-space/sunlapse/issues">tell</a> which program wrote them, and one of the names.</p>
+</blockquote>
+<h2 id="stacks-from-videos">Stacks from videos<a class="here" href="#stacks-from-videos" aria-label="Link to this part">#</a></h2>
+<p>If you saved the videos (SER files), SunLapse can make the stacks from them, on a Mac and on Linux for now. It needs at least two. Open their folder as you would open a folder of stacks. Every video gets a rough picture from a few of its frames, which takes seconds and not half an hour. With these you look through the night, leave out the bad videos and choose a look. Only the videos that you keep are stacked, when you make the video.</p>
+<p><strong>How they are stacked</strong> is chosen in <em>Stacks</em>. The sharpest pictures of a video are put together, as a whole or in small patches that are aligned on their own. Fewer pictures are crisper, more of them have less grain. Choose a way, and the video on the screen is stacked with it. <em>Sharpest</em>, <em>Typical</em> and <em>Poorest</em> lead to other videos. A trial stack takes some seconds on a fast computer and longer on others; it ends when you go to another video. If that is too much for yours, turn off <em>Stack each video I stop at</em>: then only <em>Stack this video</em>, on the picture, stacks one.</p>
+<p>If you want to know it better, let SunLapse find the best way: it tries twelve on three of the videos that you keep, in some minutes, and suggests the one with the fewest pictures that are good enough. You can go on meanwhile.</p>
+<p><strong>Look at a stacked video before you sharpen.</strong> The rough pictures are softer and have more grain. The box on the picture says which of them you see. Because of that grain, only dark videos are left out for you; those that look dim or patchy stay in and are marked, until you decide.</p>
+<p><strong>If you add videos, delete some, or cut them again under other names,</strong> <em>Frames</em> tells it, and <em>Read the folder again</em> takes the new ones in. What you decided about the others stays. You can delete the videos when they are stacked: the stacks stay.</p>
+<p>If SkyCtl kept only its stacks for a part of the day, these fill the gaps. If the videos of a day are still there, <em>Stack the videos again…</em>, in <em>All settings for frames</em>, opens another day from them, so you can compare.</p>
+<p>On the command line:</p>
+<pre><code>sunlapse run --folder &quot;/Volumes/My Drive/Jupiter&quot;                # a folder with only videos: stacks them, then makes the timelapse
+sunlapse stack &quot;/Volumes/My Drive/Jupiter&quot; --try                 # only tells which settings are best
+sunlapse stack &quot;/Volumes/My Drive/Jupiter&quot; --keep 30 --patches false
+</code></pre>
+<p>The videos are only read. The stacks go to the folder <code>stacks</code> beside your days. If SkyCtl's folder has a dark that fits a video, it is used. It has to be taken with the same settings, on the same part of the sensor, and with at least as many frames as are kept of a video. Take 200 or more.</p>
+<h2 id="several-exposures">Several exposures<a class="here" href="#several-exposures" aria-label="Link to this part">#</a></h2>
+<p>A long exposure shows what is faint, a short one what is bright. SkyCtl records both in turn, and SunLapse puts each round together to one frame:</p>
+<div class="wide" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>In SkyCtl</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sun</td>
+<td><em>+ Prominence</em></td>
+<td>the disc as always, and the prominences about 8 times longer. Leave <em>Black disc on prominence stacks</em> off, and let it save the disc's position</td>
+</tr>
+<tr>
+<td>Moon, eclipses</td>
+<td><em>HDR lanes</em></td>
+<td>for example three exposures, each 4 times longer than the one before. The shortest must not be overexposed anywhere</td>
+</tr>
+</tbody>
+</table></div>
+<p>Keep the gain and the field the same for the whole recording. Nothing has to be set in SunLapse: it finds the exposures that belong together, moves them onto each other and adds them. The line under the picture then says <em>2 exposures</em>, and <em>Look</em> has the slider <em>Prominences</em> at the top. A round that lacks a long exposure is still a frame, only with more noise in the faint parts.</p>
+<p>For the Sun, <em>Outside the disc</em> in <a href="look.html#sharpening">all settings</a> is then on from the start. For the Moon and planets there is <em>Lift the dark</em> under <em>Tone curve</em>.</p>
+<nav class="steps" aria-label="Next chapter"><a class="back" href="a-day.html"><span>Before</span>A day, from opening to the video</a><a class="on" href="moon-planets-eclipses.html"><span>Next</span>The Moon, planets and eclipses</a></nav>
+</main>
+</div>
+<footer class="ft"><div class="w">
+  <nav aria-label="Pages"><a href="../../../index.html">skyctl.space</a><a href="../../../sunlapse/index.html">SunLapse</a><a href="https://github.com/skyctl-space/sunlapse/issues">Report a problem</a></nav>
+</div></footer>
+<script>
+// a small screen begins with the list of chapters closed
+if (matchMedia('(max-width:899px)').matches) document.querySelector('.chapters details').open = false;
+fetch('../versions.json').then(r => r.json()).then(all => {
+  if (all[0].folder === '1.0-beta-14') return;
+  const p = document.getElementById('newer'), a = document.createElement('a');
+  a.href = '../index.html'; a.textContent = `The newest is ${all[0].name}`;
+  p.append('This is the manual of version 1.0 beta 14. ', a, '.'); p.hidden = false;
+}).catch(() => {});
+</script>
+</body>
+</html>

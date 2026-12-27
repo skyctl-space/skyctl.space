@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Video and copies: the SunLapse manual</title>
+<meta name="description" content="The manual of SunLapse 1.0 beta 14, which makes timelapses of the Sun, the Moon and planets.">
+<link rel="canonical" href="https://skyctl.space/sunlapse/manual/video.html">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0E0C0B">
+<link rel="icon" href="../../img/sunlapse.png" type="image/png">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="hd"><div class="w">
+  <a class="brand" href="../../sunlapse/index.html"><img src="../../img/sunlapse.svg" width="30" height="30" alt="">SunLapse</a>
+  <nav aria-label="Main"><a href="index.html">Manual</a><a href="https://github.com/skyctl-space/sunlapse/releases/latest">Download</a><a href="https://github.com/skyctl-space/sunlapse">GitHub</a></nav>
+</div></header>
+<div class="w book">
+<nav class="chapters" aria-label="Chapters"><details open><summary>Chapters</summary>
+<p class="of">For version 1.0 beta 14. <a href="changes.html">Other versions</a></p>
+<h2>Start</h2><ul><li><a href="index.html">Overview</a></li><li><a href="first-timelapse.html">Your first timelapse</a></li><li><a href="features.html">What SunLapse can do</a></li></ul><h2>In detail</h2><ul><li><a href="a-day.html">A day, from opening to the video</a></li><li><a href="your-pictures.html">Your pictures and videos</a></li><li><a href="moon-planets-eclipses.html">The Moon, planets and eclipses</a></li><li><a href="alt-azimuth.html">Alt-azimuth mounts and field rotation</a></li><li><a href="frames.html">Frames, keys and the command line</a></li><li><a href="look.html">Look</a></li><li><a href="video.html" aria-current="page">Video and copies</a></li><li><a href="files.html">Pictures for PixInsight and other programs</a></li><li><a href="measuring.html">Measuring</a></li><li><a href="settings.html">Settings, language and disk space</a></li></ul><h2>Behind it</h2><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="install.html">Installing SunLapse</a></li><li><a href="changes.html">What each version brought</a></li></ul>
+</details></nav>
+<main id="main">
+<p class="newer" id="newer" hidden></p>
+<h1>Video and copies</h1>
+<p>The full video is always made, with every frame and every pixel. <em>Speed</em> says how many frames are shown in one second. For another speed no picture has to be made again.</p>
+<p><strong>Copies</strong> are for showing the video somewhere. Tick the ones you want, such as <em>For a phone</em> or <em>Square</em>, a <em>GIF</em>, a <em>Web page</em>, or <em>Another size…</em>. They are made in the same run as the video, and again when the video changes. <em>As last time</em> takes those that you chose last.</p>
+<div class="wide" tabindex="0" role="region" aria-label="Table"><table>
+
+<tbody>
+<tr>
+<td>The part</td>
+<td>drag the bright frame on the picture, or its corners, or pinch. <em>Fill</em> takes as much of the picture as possible without bars, <em>Whole picture</em> everything, with black bars where it does not reach</td>
+</tr>
+<tr>
+<td>The size</td>
+<td>any width and height. <em>Turn</em> makes it upright instead of wide</td>
+</tr>
+<tr>
+<td>Another speed than the video</td>
+<td>1 to 60 frames a second. Below 24, each frame is in the file more than once, because some players and web sites refuse such a video</td>
+</tr>
+<tr>
+<td>My logo on it</td>
+<td>a PNG, JPEG or WebP file; transparent parts stay transparent. Drag it anywhere, or choose one of the nine places. The blue dot, a pinch on it, or <em>Size</em> makes it larger or smaller. <em>Opacity</em> below 100 % makes it a faint watermark. <em>Size</em> and <em>Margin</em> are parts of the video's width</td>
+</tr>
+<tr>
+<td>With the measurements</td>
+<td>the Earth for scale, rulers and marks, if you <a href="measuring.html">laid them over the picture</a></td>
+</tr>
+<tr>
+<td>One more in this size</td>
+<td>for example two prominences of the same day</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A GIF</strong> plays by itself, again and again, in messages and on web pages that show no videos. It is much larger than a video of the same size, and how large depends on the picture: at 640 pixels, a day of the Sun can take more than 60 MB, an eclipse about 11. So you choose the most that it may have, 10 MB at first. To fit, it gets fewer colors, then fewer frames a second, and then fewer pixels; the day goes by as fast as before. <em>Finished</em> tells the size that it got. For more pixels in the same space, choose a smaller part or a higher speed. For everything else, a video looks better.</p>
+<p><strong>A web page</strong> shows the video with a line of the day under it, as on <a href="https://skyctl.space/sunlapse/">SunLapse's own page</a>: one bar for each frame, taller when it is sharper, with the time, the meridian flip, and a red mark for what you left out. Whoever looks at it can play it, or drag along the line to any moment. It is a folder:</p>
+<ul>
+<li><strong>On your computer,</strong> open <code>index.html</code> in it, or press <em>Open</em> in <em>Finished</em>.</li>
+<li><strong>On your web site,</strong> upload the whole folder. If you call it <code>sun</code>, the page is at <code>your-site/sun/</code>. It needs nothing else, and loads nothing from other sites.</li>
+<li><strong>Inside another page,</strong> <code>&lt;iframe src="sun/" width="100%" height="700" style="border:0"&gt;&lt;/iframe&gt;</code> shows it.</li>
+</ul>
+<p>The page is in the language of whoever looks at it, if that is English, Spanish or French. Type a <em>Title</em>, or leave it empty for one with the date, which is translated with the rest. <em>Times</em> are as recorded, in UTC, in any other time zone, or in that of whoever looks at the page; for these the page also tells the zone and the date there. If your pictures only have a time in their names, their time in UTC is not known, and they stay as recorded. The video in it is made small, about 13 MB for a day of the Sun. The page is made again with the next video, so if you change something in <code>index.html</code>, keep a copy elsewhere.</p>
+<p>All other copies are H.264 in MP4, which plays everywhere. A copy is in the folder of the day, and <em>Finished</em> has a button to show it. If you take a copy out again, its file stays. <em>Save this copy somewhere else…</em> makes one from the finished video in a place of your choice; SunLapse does not follow what becomes of that file.</p>
+<p>On the command line:</p>
+<pre><code>sunlapse export 2026-12-22 --as gif --most 25
+sunlapse export 2026-12-22 --as page --title &quot;Prominences in the west&quot; --zone UTC
+sunlapse export 2026-12-22 --help
+</code></pre>
+<nav class="steps" aria-label="Next chapter"><a class="back" href="look.html"><span>Before</span>Look</a><a class="on" href="files.html"><span>Next</span>Pictures for PixInsight and other programs</a></nav>
+</main>
+</div>
+<footer class="ft"><div class="w">
+  <nav aria-label="Pages"><a href="../../index.html">skyctl.space</a><a href="../../sunlapse/index.html">SunLapse</a><a href="https://github.com/skyctl-space/sunlapse/issues">Report a problem</a></nav>
+</div></footer>
+<script>
+// a small screen begins with the list of chapters closed
+if (matchMedia('(max-width:899px)').matches) document.querySelector('.chapters details').open = false;
+fetch('versions.json').then(r => r.json()).then(all => {
+  if (all[0].folder === '1.0-beta-14') return;
+  const p = document.getElementById('newer'), a = document.createElement('a');
+  a.href = 'index.html'; a.textContent = `The newest is ${all[0].name}`;
+  p.append('This is the manual of version 1.0 beta 14. ', a, '.'); p.hidden = false;
+}).catch(() => {});
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+/* The manual of SunLapse. The pages are made by scripts/manual.py in its repository; this file is not. */
+.book{display:grid;gap:24px;padding-top:12px;padding-bottom:80px}
+.chapters summary{display:flex;align-items:center;min-height:44px;font-weight:600;cursor:pointer}
+.chapters summary::before{content:"";width:9px;height:9px;margin:0 12px 3px 2px;border:solid var(--sun);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .2s var(--out-quint)}
+.chapters [open] summary::before{transform:rotate(45deg)}
+.chapters summary::-webkit-details-marker{display:none}
+.chapters .of{font-size:.9rem;color:var(--mu)}
+.chapters h2{margin:22px 0 4px;font:600 1rem/1.4 var(--sans);letter-spacing:0;color:var(--mu)}
+.chapters ul{margin:0;padding:0;list-style:none}
+.chapters a{display:block;padding:7px 0;line-height:1.35;text-decoration:none}
+.chapters a:hover{text-decoration:underline}
+.chapters .of a{display:inline;padding:0;text-decoration:underline}
+.chapters [aria-current]{color:var(--sun);font-weight:600}
+.chapters ul ul{margin:2px 0 8px;padding-left:16px}
+.chapters ul ul a{padding:4px 0;font-size:.94rem;color:var(--mu)}
+
+.book main{min-width:0;max-width:47rem}
+.book main>*{margin:0 0 1.1em}
+.book h1{font-size:clamp(2rem,4.4vw,3rem);margin-bottom:.6em}
+.book main>h2{margin-top:2.2em;padding-top:.1em;font-size:1.8rem;scroll-margin-top:16px}
+.book main>h3{margin-top:1.8em;scroll-margin-top:16px}
+.book h1+h2{margin-top:0}
+.here{margin-left:.4em;color:var(--cl);text-decoration:none;opacity:0}
+:is(h2,h3):hover .here,.here:focus-visible{opacity:1}
+.book main :is(ul,ol){padding-left:1.3em}
+.book main li{margin:.4em 0;padding-left:.2em}
+.book main li::marker{color:var(--cl)}
+.book main a{text-decoration-color:var(--cl)}
+.book main a:hover{text-decoration-color:currentColor}
+.book em{font-style:normal;font-weight:600}
+.book code{padding:.1em .35em;border-radius:4px;background:var(--band)}
+.book pre{overflow-x:auto;padding:16px 18px;border-radius:6px;background:var(--band);font-size:.92rem;line-height:1.6;tab-size:2}
+.book pre code{padding:0;background:none}
+.book blockquote{margin-inline:0;padding:14px 18px;border:1px solid var(--rule);border-radius:6px;color:var(--mu)}
+.book blockquote p{margin:0}
+.book hr{height:1px;border:0;background:var(--rule)}
+.book main img{border-radius:6px}
+
+.wide{overflow-x:auto}
+.book table{width:100%;border-collapse:collapse;font-size:.97rem;line-height:1.45;font-variant-numeric:tabular-nums}
+.book :is(th,td){padding:10px 20px 10px 0;border-top:1px solid var(--rule);text-align:left;vertical-align:top}
+.book :is(th,td):last-child{padding-right:0}
+.book th{border-top:0;font-weight:600;color:var(--mu)}
+.book td:first-child{min-width:9.5em}
+.book tr:has(>:nth-child(4))>*{min-width:9.5em}
+.book tr:last-child td{border-bottom:1px solid var(--rule)}
+
+.newer{padding:12px 16px;border-radius:6px;background:var(--sun);color:var(--acink);font-weight:500}
+.newer[hidden]{display:none}
+.kept{color:var(--mu)}
+.kept ul{margin:.3em 0 0}
+.steps{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:4em!important;padding-top:20px;border-top:1px solid var(--rule)}
+.steps a{display:grid;gap:2px;font:500 1.25rem/1.3 var(--serif);text-decoration:none}
+.steps a:hover{text-decoration:underline}
+.steps span{font:400 .9rem var(--sans);color:var(--mu)}
+.steps .on{margin-left:auto;text-align:right}
+
+@media (min-width:900px){
+  .book{grid-template-columns:15.5rem minmax(0,1fr);gap:72px;padding-top:28px}
+  .chapters{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;padding:4px 8px 24px 0;scrollbar-width:thin}
+  .chapters summary{display:none}
+  .book tr:has(>:nth-child(4))>*{min-width:0}
+}
+@media (max-width:899px){.chapters{padding:4px 16px;border:1px solid var(--rule);border-radius:6px}}
+@media print{.chapters,.steps,.hd nav,.ft{display:none}}

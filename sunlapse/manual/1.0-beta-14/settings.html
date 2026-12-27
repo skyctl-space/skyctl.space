@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings, language and disk space: the SunLapse manual</title>
+<meta name="description" content="The manual of SunLapse 1.0 beta 14, which makes timelapses of the Sun, the Moon and planets.">
+<link rel="canonical" href="https://skyctl.space/sunlapse/manual/settings.html">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0E0C0B">
+<link rel="icon" href="../../../img/sunlapse.png" type="image/png">
+<link rel="stylesheet" href="../../../site.css">
+<link rel="stylesheet" href="../manual.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="hd"><div class="w">
+  <a class="brand" href="../../../sunlapse/index.html"><img src="../../../img/sunlapse.svg" width="30" height="30" alt="">SunLapse</a>
+  <nav aria-label="Main"><a href="../index.html">Manual</a><a href="https://github.com/skyctl-space/sunlapse/releases/latest">Download</a><a href="https://github.com/skyctl-space/sunlapse">GitHub</a></nav>
+</div></header>
+<div class="w book">
+<nav class="chapters" aria-label="Chapters"><details open><summary>Chapters</summary>
+<p class="of">For version 1.0 beta 14. <a href="changes.html">Other versions</a></p>
+<h2>Start</h2><ul><li><a href="index.html">Overview</a></li><li><a href="first-timelapse.html">Your first timelapse</a></li><li><a href="features.html">What SunLapse can do</a></li></ul><h2>In detail</h2><ul><li><a href="a-day.html">A day, from opening to the video</a></li><li><a href="your-pictures.html">Your pictures and videos</a></li><li><a href="moon-planets-eclipses.html">The Moon, planets and eclipses</a></li><li><a href="alt-azimuth.html">Alt-azimuth mounts and field rotation</a></li><li><a href="frames.html">Frames, keys and the command line</a></li><li><a href="look.html">Look</a></li><li><a href="video.html">Video and copies</a></li><li><a href="files.html">Pictures for PixInsight and other programs</a></li><li><a href="measuring.html">Measuring</a></li><li><a href="settings.html" aria-current="page">Settings, language and disk space</a><ul><li><a href="#settings">Settings</a></li><li><a href="#freeing-disk-space">Freeing disk space</a></li></ul></li></ul><h2>Behind it</h2><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="install.html">Installing SunLapse</a></li><li><a href="changes.html">What each version brought</a></li></ul>
+</details></nav>
+<main id="main">
+<p class="newer" id="newer" hidden></p>
+<h1>Settings, language and disk space</h1>
+
+<h2 id="settings">Settings<a class="here" href="#settings" aria-label="Link to this part">#</a></h2>
+<p><em>Settings</em> at the top right (Cmd + , or Ctrl + ,) has the folders: what was found by itself, and <em>Choose…</em> for anything else. You do not have to go there first. Without a choice of yours, the videos and working files go to the folder that the list of days names, and an external drive is better for them: a day of 400 pictures takes about 10 GB.</p>
+<p><strong>Which drive the stacks come from:</strong> every connected drive with a folder <code>skyctl</code> or <code>rustflare</code> is looked at. If a day is on two of them, the one with more stacks of that day is taken. A folder that you choose is used instead of the drives.</p>
+<p><strong>Days that you copied somewhere else,</strong> to free the recorder's drive: <em>Add a folder…</em> takes a copy of SkyCtl's data folder, with its <code>stacks</code> in it. Its days are in the list with the others. A day that you made before, and whose stacks are not where they were, finds them there by itself. Nothing is made again for that.</p>
+<p>The settings are kept in <code>~/.config/sunlapse/config.toml</code> (Windows: <code>%APPDATA%\sunlapse\config.toml</code>), or in the file named by the variable <code>SUNLAPSE_CONFIG</code>. The command line reads the same file. A few settings are only there:</p>
+<pre><code class="language-toml">sessions = &quot;/Volumes/My Drive/Solar&quot;          # one folder per day is made in here; the only one that is required
+
+# source = &quot;/Volumes/ASTRODRIVE/skyctl&quot;       # SkyCtl's data
+# archives = [&quot;/Volumes/My Drive/Astro/skyctl&quot;]  # copies of it, looked at too
+# ffmpeg = &quot;/path/to/ffmpeg&quot;
+# pixinsight = &quot;/path/to/PixInsight.app&quot;      # only if it is not where it is usually installed
+# editor = &quot;/Applications/Siril.app&quot;          # what single pictures are opened with; otherwise PixInsight, or Siril
+# allow_internal_disk = true
+# encoder = &quot;software&quot;                        # on a Mac: do not use its own encoder; slower, and copies are smaller
+
+[rules]
+# orient = &quot;after&quot;                            # bring the day to the orientation after the meridian flip
+# derotate = &quot;off&quot;                            # for new days: do not turn the frames of an alt-azimuth mount back (&quot;auto&quot;, &quot;on&quot;, &quot;off&quot;)
+
+[video]
+# fps = 30.0
+</code></pre>
+<p><strong>The language</strong> of the window is that of your computer, if it is English, Spanish or French, and otherwise English. <em>Language</em> in the settings, or the choice above the list of days, changes it. This guide, the command line and the names of files are in English. If a translation is wrong or odd, <a href="https://github.com/skyctl-space/sunlapse/issues">tell us</a>, or <a href="https://github.com/skyctl-space/sunlapse/blob/v1.0.0-beta.14/docs/translating.md">correct it</a>.</p>
+<p><strong>New versions:</strong> SunLapse asks GitHub when it starts, and once a day. If there is one, a button <em>Get …</em> appears at the top. Nothing is loaded or installed before you press it and say so. You can switch this off, and look yourself in <em>Help and keys</em>, <em>About SunLapse</em>. <em>Also test versions</em> offers what comes next, earlier and less tried; it is off unless you switch it on.</p>
+<h2 id="freeing-disk-space">Freeing disk space<a class="here" href="#freeing-disk-space" aria-label="Link to this part">#</a></h2>
+<p><em>Finished</em> has <em>Free … on the disk…</em>. It moves the working files to the Trash and keeps the videos and the finished pictures. If you change something later, they are made again from your stacks.</p>
+<p>On the command line:</p>
+<pre><code>sunlapse drop 2026-12-22 --dry-run      # how much it would free
+sunlapse drop 2026-12-22                # everything but the final pictures and the video
+</code></pre>
+<p>The files go to the Trash of the drive they are on, so the space is free after the Trash is emptied. Your stacks and <code>session.json</code> stay, so everything can be made again.</p>
+<nav class="steps" aria-label="Next chapter"><a class="back" href="measuring.html"><span>Before</span>Measuring</a><a class="on" href="how-it-works.html"><span>Next</span>How it works</a></nav>
+</main>
+</div>
+<footer class="ft"><div class="w">
+  <nav aria-label="Pages"><a href="../../../index.html">skyctl.space</a><a href="../../../sunlapse/index.html">SunLapse</a><a href="https://github.com/skyctl-space/sunlapse/issues">Report a problem</a></nav>
+</div></footer>
+<script>
+// a small screen begins with the list of chapters closed
+if (matchMedia('(max-width:899px)').matches) document.querySelector('.chapters details').open = false;
+fetch('../versions.json').then(r => r.json()).then(all => {
+  if (all[0].folder === '1.0-beta-14') return;
+  const p = document.getElementById('newer'), a = document.createElement('a');
+  a.href = '../index.html'; a.textContent = `The newest is ${all[0].name}`;
+  p.append('This is the manual of version 1.0 beta 14. ', a, '.'); p.hidden = false;
+}).catch(() => {});
+</script>
+</body>
+</html>

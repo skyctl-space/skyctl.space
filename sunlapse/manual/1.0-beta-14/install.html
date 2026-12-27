@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Installing SunLapse: the SunLapse manual</title>
+<meta name="description" content="The manual of SunLapse 1.0 beta 14, which makes timelapses of the Sun, the Moon and planets.">
+<link rel="canonical" href="https://skyctl.space/sunlapse/manual/install.html">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0E0C0B">
+<link rel="icon" href="../../../img/sunlapse.png" type="image/png">
+<link rel="stylesheet" href="../../../site.css">
+<link rel="stylesheet" href="../manual.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="hd"><div class="w">
+  <a class="brand" href="../../../sunlapse/index.html"><img src="../../../img/sunlapse.svg" width="30" height="30" alt="">SunLapse</a>
+  <nav aria-label="Main"><a href="../index.html">Manual</a><a href="https://github.com/skyctl-space/sunlapse/releases/latest">Download</a><a href="https://github.com/skyctl-space/sunlapse">GitHub</a></nav>
+</div></header>
+<div class="w book">
+<nav class="chapters" aria-label="Chapters"><details open><summary>Chapters</summary>
+<p class="of">For version 1.0 beta 14. <a href="changes.html">Other versions</a></p>
+<h2>Start</h2><ul><li><a href="index.html">Overview</a></li><li><a href="first-timelapse.html">Your first timelapse</a></li><li><a href="features.html">What SunLapse can do</a></li></ul><h2>In detail</h2><ul><li><a href="a-day.html">A day, from opening to the video</a></li><li><a href="your-pictures.html">Your pictures and videos</a></li><li><a href="moon-planets-eclipses.html">The Moon, planets and eclipses</a></li><li><a href="alt-azimuth.html">Alt-azimuth mounts and field rotation</a></li><li><a href="frames.html">Frames, keys and the command line</a></li><li><a href="look.html">Look</a></li><li><a href="video.html">Video and copies</a></li><li><a href="files.html">Pictures for PixInsight and other programs</a></li><li><a href="measuring.html">Measuring</a></li><li><a href="settings.html">Settings, language and disk space</a></li></ul><h2>Behind it</h2><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="install.html" aria-current="page">Installing SunLapse</a><ul><li><a href="#1-download-and-open-it">
+Download and open it
+</a></li><li><a href="#2-the-first-start">
+The first start
+</a></li><li><a href="#building-sunlapse-yourself">Building SunLapse yourself</a></li><li><a href="#new-versions">New versions</a></li><li><a href="#if-you-used-version-01">If you used version 0.1</a></li><li><a href="#removing-it">Removing it</a></li></ul></li><li><a href="changes.html">What each version brought</a></li></ul>
+</details></nav>
+<main id="main">
+<p class="newer" id="newer" hidden></p>
+<h1>Installing SunLapse</h1>
+<p>You need SunLapse, and a day of stacks of the Sun, the Moon or a planet, from <a href="https://github.com/skyctl-space/skyctl">SkyCtl</a> or any other stacking program. Everything else is inside.</p>
+<p>You also need space: a day of 400 stacks takes about 10 GB, most of which can be freed when the video is good. An external drive is best.</p>
+<h2 id="1-download-and-open-it"><ol>
+<li>Download and open it</li>
+</ol><a class="here" href="#1-download-and-open-it" aria-label="Link to this part">#</a></h2>
+<p>Download the file for your computer from the <a href="https://github.com/skyctl-space/sunlapse/releases">releases</a>:</p>
+<ul>
+<li><strong>Mac with Apple silicon (M1 and later):</strong> <code>SunLapse-…-Mac-Apple-silicon.dmg</code></li>
+<li><strong>Windows 10 or 11:</strong> <code>SunLapse-…-Windows.exe</code></li>
+<li><strong>Ubuntu, Debian and Linux Mint:</strong> <code>SunLapse-…-Linux.deb</code></li>
+<li><strong>Any other Linux:</strong> <code>SunLapse-…-Linux.AppImage</code></li>
+</ul>
+<p>There is no installer for Macs with an Intel processor; 1.0 beta 1 was the last one. You can still <a href="install.html#building-sunlapse-yourself">build it</a> there.</p>
+<p>Then open it. On a Mac, drag SunLapse to Applications, and open it from there. If it is opened from the disk image instead, it offers to copy itself to Applications: on the disk image it could not be updated. (1.0 beta 4 and earlier do not offer that. If one of them says that it cannot be updated because of a <em>read-only file system</em>, quit it, drag SunLapse from the disk image to Applications, and open that one.)</p>
+<p><strong>On Linux</strong> you need a computer with an Intel or AMD processor (x86-64), and a system from 2022 or later: Ubuntu 22.04, Debian 12, Linux Mint 21, Fedora 36, or newer ones.</p>
+<ul>
+<li><strong>The <code>.deb</code>:</strong> open it with a double click and press <em>Install</em>, or type <code>sudo apt install ./SunLapse-…-Linux.deb</code> in its folder. SunLapse is then among your programs.</li>
+<li><strong>The AppImage:</strong> it is one file that needs no installation. Put it where it can stay, for instance in a folder <code>Applications</code> in your home folder. Allow it to run: in its <em>Properties</em>, switch on <em>Executable as Program</em>, or type <code>chmod +x SunLapse-…-Linux.AppImage</code>. Then open it with a double click.</li>
+</ul>
+<p>If both work on your computer, take the <code>.deb</code>: it uses the system's own web view, which is kept up to date with the system.</p>
+<p>The installers are not signed with a paid developer certificate, so a Mac or Windows warns you the first time:</p>
+<ul>
+<li><strong>Mac:</strong> open SunLapse once; macOS says that it could not check it. Go to System Settings, Privacy &amp; Security, scroll down to the message about SunLapse, and press <em>Open Anyway</em>. macOS 13 and later work.</li>
+<li><strong>Windows:</strong> in the blue window, press <em>More info</em>, then <em>Run anyway</em>.</li>
+</ul>
+<p>If you want to be sure that the file is the one that was built here, compare its SHA-256 with <code>SHA256SUMS.txt</code> of the release. Or <a href="install.html#building-sunlapse-yourself">build it yourself</a>.</p>
+<p>The first time SunLapse looks for stacks, macOS asks whether it may read files on removable volumes. It has to.</p>
+<h2 id="2-the-first-start"><ol>
+<li>The first start</li>
+</ol><a class="here" href="#2-the-first-start" aria-label="Link to this part">#</a></h2>
+<p>SunLapse opens with the list of days. If the drive that SkyCtl records on is connected, its days are there already. For stacks of other programs, press <em>Open a folder of pictures or videos…</em>.</p>
+<p>The page also tells <strong>where the videos and working files will go,</strong> and how much space is free there. A day of 400 pictures takes about 10 GB, so an external drive is better than the computer's own disk. SunLapse makes one folder for each day in it.</p>
+<p><a href="first-timelapse.html">Your first timelapse</a> goes on from there. Nothing else has to be set. If you want to change something later, press <em>Settings</em> at the top right, or Cmd + , (Ctrl + , on Windows and Linux):</p>
+<p><img alt="The settings, with a check mark for each part that was found" src="../img/settings-bb6ba6f9.jpg" width="1300" height="1410" loading="lazy" /></p>
+<p>Every connected drive with a folder <code>skyctl</code> or <code>rustflare</code> is looked at. If your SkyCtl data are somewhere else, choose the folder that has <code>stacks</code> in it.</p>
+<h3 id="how-skyctls-stacks-are-laid-out">How SkyCtl's stacks are laid out<a class="here" href="#how-skyctls-stacks-are-laid-out" aria-label="Link to this part">#</a></h3>
+<p>SkyCtl does this by itself. If you copy its stacks to another drive, keep the folders:</p>
+<pre><code>skyctl/                                       the data folder
+  stacks/2026-12-22/sun_ha/                   for each day, what was recorded: sun, moon, jupiter …
+    stack_burst_101206_Sun-9-12_b103.fits     the stacks: 16 bit or 32 bit float
+  2026-12-22/sun_ha/
+    burst_101206_Sun-9-12_b103.json           SkyCtl's notes about each burst; it also works without them
+</code></pre>
+<p>Every target is a day of its own in the list. Folders with other names, such as darks, are ignored, and so are test pictures.</p>
+<h2 id="building-sunlapse-yourself">Building SunLapse yourself<a class="here" href="#building-sunlapse-yourself" aria-label="Link to this part">#</a></h2>
+<p>You need <a href="https://rustup.rs">Rust</a> 1.94 or later. On a Mac also Apple's command line tools, on Windows the Visual Studio build tools (the Rust installer offers them). On Ubuntu and Debian, <code>scripts/linux-packages.sh</code> installs the packages that are needed; elsewhere, install <a href="https://v2.tauri.app/start/prerequisites/#linux">what Tauri needs</a>.</p>
+<pre><code class="language-bash">git clone https://github.com/skyctl-space/sunlapse.git
+cd sunlapse
+cargo install tauri-cli --version &quot;^2&quot; --locked
+cd crates/app
+cargo tauri build
+</code></pre>
+<p>The app is then in <code>target/release/bundle</code>. It does not contain ffmpeg: install it (<code>brew install ffmpeg</code> or <code>sudo apt install ffmpeg</code>), or name one in the settings. To build the installer with ffmpeg inside, as the releases are:</p>
+<pre><code class="language-bash">scripts/fetch-ffmpeg.sh aarch64-apple-darwin      # or x86_64-pc-windows-msvc
+cd crates/app
+cargo tauri build --config tauri.release.conf.json --bundles dmg      # on Windows: nsis
+</code></pre>
+<p>On Linux, where the installers have a few settings more:</p>
+<pre><code class="language-bash">scripts/fetch-ffmpeg.sh x86_64-unknown-linux-gnu      # or aarch64-unknown-linux-gnu, for which there is no installer
+cd crates/app
+cargo tauri build --config tauri.release.conf.json --config tauri.release.linux.conf.json --bundles deb,appimage
+</code></pre>
+<p>The command line program alone:</p>
+<pre><code class="language-bash">cargo install --git https://github.com/skyctl-space/sunlapse sunlapse
+</code></pre>
+<p>It has no installer. It reads the same settings as the app; without the app, write them <a href="settings.html#settings">by hand</a>.</p>
+<h2 id="new-versions">New versions<a class="here" href="#new-versions" aria-label="Link to this part">#</a></h2>
+<p>From 1.0 beta 1 on, SunLapse tells you when there is a new version, and installs it when you press <em>Update and restart</em>. Because it is not signed with a paid certificate, macOS may ask again afterwards whether it may read files on removable volumes. Version 0.1 cannot do this: download the new one once.</p>
+<p>On Linux, the system asks for your password when SunLapse was installed from the <code>.deb</code>. An AppImage replaces its own file, so it must be where you may write.</p>
+<h2 id="if-you-used-version-01">If you used version 0.1<a class="here" href="#if-you-used-version-01" aria-label="Link to this part">#</a></h2>
+<p>Your days, their settings and their videos stay as they are. The other programs that it needed are not used any more. Frames that you make again can differ from the old ones by less than you can see. A run now makes only the full video; the smaller <code>SunLapse DATE.mov</code> of earlier days stays, but is not brought up to date. <a href="video.html">Export</a> a copy instead.</p>
+<h2 id="removing-it">Removing it<a class="here" href="#removing-it" aria-label="Link to this part">#</a></h2>
+<p>Delete the app (on Windows, uninstall it; on Linux delete the AppImage, or type <code>sudo apt remove sun-lapse</code>), and the settings: <code>~/.config/sunlapse</code> on a Mac and on Linux, <code>%APPDATA%\sunlapse</code> on Windows. Your days stay in the folder that you chose.</p>
+<nav class="steps" aria-label="Next chapter"><a class="back" href="how-it-works.html"><span>Before</span>How it works</a><a class="on" href="changes.html"><span>Next</span>What each version brought</a></nav>
+</main>
+</div>
+<footer class="ft"><div class="w">
+  <nav aria-label="Pages"><a href="../../../index.html">skyctl.space</a><a href="../../../sunlapse/index.html">SunLapse</a><a href="https://github.com/skyctl-space/sunlapse/issues">Report a problem</a></nav>
+</div></footer>
+<script>
+// a small screen begins with the list of chapters closed
+if (matchMedia('(max-width:899px)').matches) document.querySelector('.chapters details').open = false;
+fetch('../versions.json').then(r => r.json()).then(all => {
+  if (all[0].folder === '1.0-beta-14') return;
+  const p = document.getElementById('newer'), a = document.createElement('a');
+  a.href = '../index.html'; a.textContent = `The newest is ${all[0].name}`;
+  p.append('This is the manual of version 1.0 beta 14. ', a, '.'); p.hidden = false;
+}).catch(() => {});
+</script>
+</body>
+</html>
