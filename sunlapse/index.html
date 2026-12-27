@@ -320,7 +320,9 @@ const stacks = day.split(' ').map(s => { const [d, v] = s.split('.'); t += d / 4
 const kept = stacks.filter(s => s.v), first = stacks[0].t, last = stacks.at(-1).t, FPS = 24, FLIP = 698.5;
 const $ = id => document.getElementById(id), film = $('film'), at = $('at'), line = $('line'), pen = line.getContext('2d');
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const [bar, gone, sun, ink, mute, sans] = ['--cl', '--out', '--sun', '--ink', '--mu', '--sans'].map(css);
+// Safari can get here before site.css is there, so they are read when they are needed
+let bar, gone, sun, ink, mute, sans;
+const inks = () => { [bar, gone, sun, ink, mute, sans] = ['--cl', '--out', '--sun', '--ink', '--mu', '--sans'].map(css); };
 const clock = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(Math.floor(m % 60)).padStart(2, '0');
 at.min = first; at.max = last; at.step = .75; at.value = first;
 
@@ -329,6 +331,7 @@ const frame = () => Math.min(kept.length - 1, Math.floor(film.currentTime * FPS 
 const x = m => 1 + (m - first) / (last - first) * (width - 3);
 
 function draw() {
+  if (!ink) inks();
   const dpr = devicePixelRatio || 1, h = 96, base = 62;
   if (line.width !== Math.round(width * dpr)) { line.width = Math.round(width * dpr); line.height = h * dpr; }
   pen.setTransform(dpr, 0, 0, dpr, 0, 0); pen.clearRect(0, 0, width, h);
@@ -367,6 +370,7 @@ $('play').addEventListener('click', () => film.paused ? film.play().catch(() => 
 
 new ResizeObserver(e => { width = e[0].contentRect.width; draw(); }).observe(line.parentElement);
 document.fonts?.ready.then(() => width && draw());
+addEventListener('load', () => width && draw());
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!still) film.play().catch(() => {});
 
