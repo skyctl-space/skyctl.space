@@ -7,6 +7,7 @@ The home page of [skyctl.space](https://skyctl.space): open-source astronomy app
 | `/` | The apps and their parts |
 | `/sunlapse/` | [SunLapse](https://github.com/skyctl-space/sunlapse) |
 | `/sunlapse/manual/` | The manual of the newest SunLapse, and one folder for each version |
+| `/imager/` | [SkyCtl Imager](https://github.com/skyctl-space/skyctl-imager) |
 | `/skyctl/` | Goes on to [skyctl.app](https://skyctl.app/) |
 | `/skyview/` | Goes on to the [live map](https://skyctl.app/skyview/) |
 

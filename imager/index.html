@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SkyCtl Imager: a ready system for the computer at your telescope</title>
+<meta name="claude:search" content="Landing page of SkyCtl Imager, a free open-source tool that writes SkyCtl OS or the plain Nightbase Linux onto a Raspberry Pi's SD card or into a ZWO ASIAIR Plus, reads every byte back, and keeps the factory system of a box in a library of backups. A window for the Mac walks through every step; a command line alone runs on Linux, macOS and Windows. Dark, warm product page with serif headings. Astrophotography software website.">
+<meta name="description" content="SkyCtl Imager writes SkyCtl OS or Nightbase onto a Raspberry Pi's SD card or into an ASIAIR Plus, checks every byte, and keeps the factory system in a library. Free and open source, in beta.">
+<link rel="canonical" href="https://skyctl.space/imager/">
+<meta property="og:title" content="SkyCtl Imager: a ready system for the computer at your telescope">
+<meta property="og:description" content="Writes SkyCtl OS or Nightbase onto a Raspberry Pi or an ASIAIR Plus, checks every byte, and keeps the factory system in a library. Free and open source, in beta.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://skyctl.space/imager/">
+<meta property="og:image" content="https://skyctl.space/img/imager-window.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0E0C0B">
+<link rel="icon" href="../img/imager.png" type="image/png">
+<link rel="stylesheet" href="../site.css">
+<style>
+.hero{padding:20px 0 40px}
+.hero .w{display:grid;gap:28px;align-items:center}
+.hero .say{display:grid;gap:20px;align-content:center;justify-items:start}
+.hero .icon{width:84px;height:84px}
+.hero .name{display:flex;align-items:center;gap:18px;margin:0;color:var(--mu)}
+.hero .name b{font:500 1.6rem/1.2 var(--serif);letter-spacing:-.02em;color:var(--ink);margin-right:.15em}
+.shot{width:100%;border-radius:8px}
+.shot+figcaption{padding-top:12px}
+@media (min-width:900px){.hero{padding:12px 0 64px}.hero .w{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px}.hero h1{font-size:clamp(2.25rem,3.7vw,3.4rem)}}
+
+.boxes{background:var(--band)}
+.boxes .lead{margin:16px 0 40px}
+.three{display:grid;gap:44px;margin:0;padding:0;list-style:none}
+.three>li{display:grid;gap:14px;align-content:start}
+.three h3{color:var(--sun)}
+.three .kind{color:var(--mu)}
+.three h4{margin:6px 0 0;font:600 .95rem var(--sans);color:var(--ink)}
+.three ul{margin:0;padding:0;list-style:none}
+.three ul li{padding:9px 0;border-top:1px solid var(--rule);color:var(--mu)}
+.three ul li:last-child{border-bottom:1px solid var(--rule)}
+.three .state{color:var(--mu);font-size:.95rem}
+.three .state b{color:var(--ink);font-weight:600}
+.boxes .after{margin-top:40px;max-width:52em}
+@media (min-width:900px){.three{grid-template-columns:repeat(3,1fr);gap:40px}}
+
+.side .w{display:grid;gap:32px}
+.side .say{display:grid;gap:16px;align-content:center}
+.side .say p{color:var(--mu)}
+.side .say p strong{color:var(--ink);font-weight:600}
+@media (min-width:900px){
+  .side .w{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:56px}
+  .side.turn .w{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
+  .side.turn .say{order:2}
+}
+.walk{padding-bottom:0}
+.walk .two{display:grid;gap:24px}
+.walk .two p{max-width:34em;color:var(--mu)}
+.walk .two div{display:grid;gap:16px;align-content:start}
+@media (min-width:900px){.walk .two{grid-template-columns:1fr 1fr;gap:64px}}
+
+.sys .lead{margin-top:16px}
+.kinds{display:grid;gap:36px;margin:40px 0 0}
+.kinds h3{margin-bottom:12px;color:var(--sun)}
+.kinds p{color:var(--mu);max-width:34em}
+@media (min-width:700px){.kinds{grid-template-columns:1fr 1fr;gap:56px}}
+
+.cli{background:var(--band)}
+.cli .w{display:grid;gap:32px}
+.cli .say{display:grid;gap:16px;align-content:start}
+.cli .say p{color:var(--mu)}
+.cli pre{margin:0;padding:22px 24px;overflow-x:auto;background:var(--bg);border:1px solid var(--rule);border-radius:6px;font:400 .9rem/1.7 var(--mono);color:var(--ink)}
+.cli pre span{color:var(--cl)}
+@media (max-width:600px){.cli pre{padding:18px;font-size:.8rem}}
+@media (min-width:900px){.cli .w{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center}}
+
+.get .w{display:grid;gap:40px}
+.get .say{display:grid;gap:22px;align-content:start}
+.get dl{border-bottom:1px solid var(--rule)}
+.get dl div{display:grid;gap:2px 24px;padding:16px 0;border-top:1px solid var(--rule)}
+.get dt{font-weight:600}
+.get dd{color:var(--mu)}
+.btn.soon{background:none;color:var(--ink);box-shadow:none;border:1px dashed var(--cl)}
+@media (min-width:900px){.get .w{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px}.get dl div{grid-template-columns:8.5em 1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="hd"><div class="w">
+  <a class="brand" href="../"><img src="../img/skyctl.svg" width="30" height="30" alt="">skyctl.space</a>
+  <nav aria-label="Main"><a href="#boxes">Boxes</a><a href="#cli">Command line</a><a href="#get">Download</a><a href="https://github.com/skyctl-space/skyctl-imager">GitHub</a></nav>
+</div></header>
+
+<main id="main">
+<section class="hero"><div class="w">
+  <div class="say">
+    <p class="name"><img class="icon" src="../img/imager.png" width="84" height="84" alt=""><span><b>SkyCtl Imager</b> by <a href="https://skyctl.app/">SkyCtl</a></span></p>
+    <h1>A ready system for the computer at your telescope</h1>
+    <p class="lead">SkyCtl Imager puts SkyCtl OS, or the plain Nightbase Linux under it, on a Raspberry Pi’s SD card or inside an ASIAIR Plus. It reads every byte back before it says done, and keeps the box’s factory system in a library when it can.</p>
+    <div class="acts"><a class="btn" href="#get">Download SkyCtl Imager</a><a class="btn two" href="https://github.com/skyctl-space/skyctl-imager">Read the code</a></div>
+    <p class="cap">Free and open source, in beta. The window is for the Mac; the command line alone also runs on Linux and Windows.</p>
+  </div>
+  <figure><img class="shot" src="../img/imager-window.jpg" srcset="../img/imager-window-720.jpg 720w, ../img/imager-window.jpg 1100w" sizes="(min-width:1200px) 540px, (min-width:900px) 45vw, 94vw" width="1100" height="760" alt="The SkyCtl Imager window, titled Connect your box. Two cards explain the two kinds of ASIAIR Plus, the case-open kind and the closed kind, each in three short steps. Under them a line says Listening for a box on USB." fetchpriority="high"><figcaption class="cap">The window waits for a box on USB and tells the two kinds of ASIAIR Plus apart by itself. Shown with test data.</figcaption></figure>
+</div></section>
+
+<section class="sec boxes" id="boxes"><div class="w">
+  <h2>Three kinds of box</h2>
+  <p class="lead">Plug it in and the window says which one it is. Here is what each one needs from you.</p>
+  <ul class="three">
+    <li>
+      <h3>Raspberry Pi 4 or 5</h3>
+      <p class="kind">Its SD card or a USB drive, in a reader on this computer.</p>
+      <h4>What you need</h4>
+      <ul><li>A card or a drive, which is erased</li><li>A card reader</li></ul>
+      <p class="state"><b>Not tried yet</b> on a real Pi 4 or Pi 5. The disks of your own computer are never offered.</p>
+    </li>
+    <li>
+      <h3>ASIAIR Plus, case-open</h3>
+      <p class="kind">Built on a Raspberry Pi CM4. The name on its label ends in RPICM4.</p>
+      <h4>What you need</h4>
+      <ul><li>A screwdriver, to open the case once</li><li>A paper clip or a jumper lead</li><li>A USB-C cable, and room for about 32 GB in your library</li></ul>
+      <p class="state">A full backup of the factory system is made and checked first. Nothing is erased unless it passes, and the box can go back to its factory system from it. <b>Tried on one unit</b>: backup, install, and back.</p>
+    </li>
+    <li>
+      <h3>ASIAIR Plus, closed</h3>
+      <p class="kind">Built on a Rockchip RK3568. The name on its label ends in ASIAIRPLUS.</p>
+      <h4>What you need</h4>
+      <ul><li>A pin, for the reset button</li><li>A USB-C cable</li></ul>
+      <p class="state"><b>Flash only.</b> SkyCtl Imager makes no backup of this box, and the picture storage inside is erased. <b>Not tried yet</b> on a real box.</p>
+    </li>
+  </ul>
+  <p class="cap after">Opening the case is at your own risk, and it may affect the maker’s warranty. Not sure which ASIAIR Plus you have? Look at the end of the name on its label, or plug it in.</p>
+</div></section>
+
+<section class="sec walk"><div class="w">
+  <div class="two">
+    <h2>The window walks you through it</h2>
+    <div>
+      <p>There is nothing to read first. Each step is on the screen when you get to it, with a photo where it helps: which pads to bridge, which button to hold, when to plug in the power.</p>
+      <p>It asks for a name for the box and a password, and offers your SSH key if it finds one. The password is hashed on this computer and never stored. Then it writes, reads everything back, and finds the box on your network when it starts.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec side turn" id="library"><div class="w">
+  <div class="say">
+    <h2>The factory system, kept</h2>
+    <p>Backups go into a library: a folder you choose once, on a drive that is not FAT32. One backup per box is enough. Later installs on that box know it is there, and “Put back” returns the box to its factory system.</p>
+    <p>A backup you made yourself, of either kind of ASIAIR Plus, can be imported. The library checks it before it keeps it.</p>
+    <p><strong>Without a backup, there is no way back to the factory system.</strong> For the closed kind, SkyCtl Imager makes none: only one you made yourself can bring it back.</p>
+  </div>
+  <figure><img class="shot" src="../img/imager-library.jpg" srcset="../img/imager-library-720.jpg 720w, ../img/imager-library.jpg 1100w" sizes="(min-width:1200px) 700px, 94vw" width="1100" height="760" alt="The library in the SkyCtl Imager window: three boxes on the left, two marked factory kept and one imported, and for the chosen box its factory system backup with a Put back link and the history of what was written to it" loading="lazy"><figcaption class="cap">The library, with test data.</figcaption></figure>
+</div></section>
+
+<section class="sec sys" id="systems"><div class="w">
+  <h2>Two systems to choose from</h2>
+  <p class="lead">Both are made for these boxes, and both are open source. The first images are betas, for the Raspberry Pi and the case-open ASIAIR Plus, and have not been tried on real boxes yet. The closed kind comes later.</p>
+  <div class="kinds">
+    <div><h3>SkyCtl OS</h3><p>Nightbase with <a href="https://skyctl.app/">SkyCtl</a> on top, ready to start. Open the address the window gives you from your phone, and a short setup asks the few things it needs.</p></div>
+    <div><h3>Nightbase</h3><p>A plain Debian for these boxes, with their drivers, a Wi-Fi hotspot and SSH, and nothing else. For people who bring their own software.</p></div>
+  </div>
+</div></section>
+
+<section class="sec cli" id="cli"><div class="w">
+  <div class="say">
+    <h2>Or the command line alone</h2>
+    <p>The window only runs a command line and draws what it says. That command line can be downloaded alone: for Linux, for a computer without a screen, for scripts, and for Windows. Every step of the window is one command, and <code>--json</code> turns its output into a stream of events.</p>
+    <p>On Windows it runs, but it cannot write to a card or a box yet.</p>
+    <div class="acts"><a class="btn two" href="https://github.com/skyctl-space/skyctl-imager/blob/main/docs/cli-quick-guide.md">The command line, quick guide</a></div>
+  </div>
+  <pre><code><span># the boxes it knows</span>
+skyctl-imager boxes
+<span># is a box on USB, and in which mode</span>
+skyctl-imager detect
+<span># the disks it may write, and why</span>
+skyctl-imager disks
+<span># the same, as a stream of JSON events</span>
+skyctl-imager --json detect</code></pre>
+</div></section>
+
+<section class="sec get" id="get"><div class="w">
+  <div class="say">
+    <h2>Put a system on your box</h2>
+    <div class="acts"><a class="btn soon" href="https://github.com/skyctl-space/skyctl-imager/releases">Download: coming soon</a></div>
+    <p class="mu">There is no release of SkyCtl Imager yet. The download page will have the window for the Mac, and the command line alone for each computer, with their SHA-256 checksums. Neither is signed with a paid certificate, so a Mac or Windows asks before it opens them the first time.</p>
+    <p class="mu">You do not need to fetch a system by hand: SkyCtl Imager lists the releases for your box, downloads the one you choose and checks it. They are also on GitHub: <a href="https://github.com/skyctl-space/skyctl-os/releases">SkyCtl OS</a> and <a href="https://github.com/skyctl-space/nightbase/releases">Nightbase</a>.</p>
+  </div>
+  <dl>
+    <div><dt>Window</dt><dd>Mac. Windows is coming</dd></div>
+    <div><dt>Command line</dt><dd>Linux (Intel or AMD, and arm64), Mac (Apple silicon and Intel), and Windows, where it cannot write to a card or a box yet</dd></div>
+    <div><dt>Boxes</dt><dd>Raspberry Pi 4 and 5, ASIAIR Plus of either kind</dd></div>
+    <div><dt>Administrator</dt><dd>It asks for your password once per write, only to open the disk</dd></div>
+    <div><dt>Price</dt><dd>None. MIT licence, and you can <a href="https://github.com/sponsors/skyctl-space">sponsor the work</a></dd></div>
+  </dl>
+</div></section>
+</main>
+
+<footer class="ft"><div class="w">
+  <nav aria-label="Apps"><a href="../">skyctl.space</a><a href="https://skyctl.app/">SkyCtl</a><a href="../sunlapse/">SunLapse</a><a href="https://github.com/skyctl-space/skyctl-imager/issues">Report a problem</a></nav>
+  <p class="cap">The work on the ASIAIR Plus builds on what Joey Troy and OpenAstro published in <a href="https://github.com/open-astro">open-astro</a>. They do not endorse this project and are not responsible for it.</p>
+  <p class="cap">SkyCtl is an independent project, not affiliated with or endorsed by the makers of the products it works with. All product names and trademarks belong to their owners. The Raspberry Pi boot files it uses are downloaded from Raspberry Pi’s own repository and checked. The fonts are used under the <a href="../fonts/OFL.txt">SIL Open Font Licence</a>.</p>
+</div></footer>
+</body>
+</html>

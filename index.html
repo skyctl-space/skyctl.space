@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>skyctl.space: open-source astronomy apps and code</title>
-<meta name="claude:search" content="Home page of skyctl.space, a family of open-source astronomy apps: SkyCtl for the telescope, SunLapse for solar timelapses, SkyView for sky maps. Lists each app with its icon, a picture and a link, and then the reusable code components. Dark, warm landing page with serif headings; pointing at an app changes the large picture. A software project hub, roster or directory page.">
-<meta name="description" content="Open-source apps and code for people who photograph the sky: SkyCtl, SunLapse and SkyView.">
+<meta name="claude:search" content="Home page of skyctl.space, a family of open-source astronomy apps: SkyCtl for the telescope, SunLapse for solar timelapses, SkyView for sky maps, SkyCtl Imager for putting a ready system on a Raspberry Pi or an ASIAIR Plus. Lists each app with its icon, a picture and a link, and then the reusable code components. Dark, warm landing page with serif headings; pointing at an app changes the large picture. A software project hub, roster or directory page.">
+<meta name="description" content="Open-source apps and code for people who photograph the sky: SkyCtl, SunLapse, SkyView and SkyCtl Imager.">
 <link rel="canonical" href="https://skyctl.space/">
 <meta property="og:title" content="skyctl.space">
 <meta property="og:description" content="Open-source apps and code for people who photograph the sky.">
@@ -82,7 +82,7 @@
 <div class="hub">
   <div class="say w">
     <h1>Open-source software for people who photograph the sky</h1>
-    <p class="lead">One app runs the telescope, one makes the timelapse, one draws the map. Use them, read them, change them.</p>
+    <p class="lead">One app runs the telescope, one makes the timelapse, one draws the map, one puts a ready system on the computer at the telescope. Use them, read them, change them.</p>
     <ul class="apps">
       <li><a href="https://skyctl.app/" data-show="skyctl">
         <img class="own" src="img/skyctl.jpg" width="1400" height="1060" alt="The Sun in hydrogen-alpha light" loading="lazy">
@@ -102,12 +102,19 @@
         <h2>SkyView<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></h2>
         <p>A map of the sky that runs in the browser. Try it here, or build it into your own page, as SkyCtl does.</p>
       </a></li>
+      <li><a href="imager/" data-show="imager">
+        <img class="own" src="img/imager-window.jpg" width="1100" height="760" alt="The SkyCtl Imager window, waiting for a box on USB" loading="lazy">
+        <img class="icon" src="img/imager.png" width="56" height="56" alt="">
+        <h2>SkyCtl Imager<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></h2>
+        <p>Puts SkyCtl OS on a Raspberry Pi or inside an ASIAIR Plus, and keeps the factory system in a library. In beta.</p>
+      </a></li>
     </ul>
   </div>
   <div class="stage" id="stage">
     <figure id="s-skyctl" class="on"><img src="img/skyctl.jpg" alt="The Sun in hydrogen-alpha light, with prominences on its edge"><figcaption class="cap">The Sun in hydrogen-alpha, recorded with SkyCtl</figcaption></figure>
     <figure id="s-sunlapse"><video src="video/day-960.mp4" poster="img/day-poster.jpg" muted loop playsinline preload="none" aria-label="Timelapse: prominences on the edge of the Sun move over seven hours"></video><figcaption class="cap">Seven hours of 23 December 2026, made with SunLapse</figcaption></figure>
     <figure id="s-skyview"><img src="img/skyview.jpg" alt="A star map around Orion with constellation lines and a telescope's field on the Orion Nebula"><figcaption class="cap">Orion in SkyView, with a telescope’s field on the nebula</figcaption></figure>
+    <figure id="s-imager"><img src="img/imager-window.jpg" alt="The SkyCtl Imager window, waiting for a box on USB, with the two kinds of ASIAIR Plus explained side by side" loading="lazy"><figcaption class="cap">SkyCtl Imager, waiting for a box. Shown with test data</figcaption></figure>
   </div>
 </div>
 
@@ -146,14 +153,15 @@
   <div>
     <p class="mu">The projects are young. What helps most is to hear how they do with your mount, your camera and your files, also when it goes wrong.</p>
     <p class="mu">SkyCtl on Windows needs you most: only one camera and one mount on one computer have been tried with it so far. <a href="https://skyctl.app/skyctl/manual/guide/windows/">What works there, and how to install it</a>.</p>
+    <p class="mu">Coming: SkyCtl apps for iPhone and iPad and for Android, free. They find the SkyCtl boxes on your network, remember them and open them. No date yet.</p>
     <p class="mu">Report a problem: <a href="https://github.com/skyctl-space/skyctl/issues">SkyCtl</a>, <a href="https://github.com/skyctl-space/sunlapse/issues">SunLapse</a>, <a href="https://github.com/skyctl-space/skyview/issues">SkyView</a>.</p>
   </div>
 </div></section>
 </main>
 
 <footer class="ft"><div class="w">
-  <nav aria-label="Apps"><a href="https://skyctl.app/">SkyCtl</a><a href="sunlapse/">SunLapse</a><a href="https://skyctl.app/skyview/">SkyView</a><a href="https://github.com/skyctl-space">GitHub</a></nav>
-  <p class="cap">The code of all three apps is under the MIT licence. Star and sky data keep their own licences.</p>
+  <nav aria-label="Apps"><a href="https://skyctl.app/">SkyCtl</a><a href="sunlapse/">SunLapse</a><a href="https://skyctl.app/skyview/">SkyView</a><a href="imager/">SkyCtl Imager</a><a href="https://github.com/skyctl-space">GitHub</a></nav>
+  <p class="cap">The code of all four apps is under the MIT licence. Star and sky data keep their own licences.</p>
   <p class="cap">The map picture: star data from ESA, CC BY-NC 3.0 IGO; sky photograph DSS2 color, Digitized Sky Survey, STScI/NASA, colored and healpixed by CDS, for non-commercial use. The fonts are used under the <a href="fonts/OFL.txt">SIL Open Font Licence</a>.</p>
 </div></footer>
 
