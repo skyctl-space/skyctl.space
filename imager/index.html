@@ -28,18 +28,18 @@
 
 .boxes{background:var(--band)}
 .boxes .lead{margin:16px 0 40px}
-.three{display:grid;gap:44px;margin:0;padding:0;list-style:none}
-.three>li{display:grid;gap:14px;align-content:start}
-.three h3{color:var(--sun)}
-.three .kind{color:var(--mu)}
-.three h4{margin:6px 0 0;font:600 .95rem var(--sans);color:var(--ink)}
-.three ul{margin:0;padding:0;list-style:none}
-.three ul li{padding:9px 0;border-top:1px solid var(--rule);color:var(--mu)}
-.three ul li:last-child{border-bottom:1px solid var(--rule)}
-.three .state{color:var(--mu);font-size:.95rem}
-.three .state b{color:var(--ink);font-weight:600}
+.pair{display:grid;gap:44px;margin:0;padding:0;list-style:none}
+.pair>li{display:grid;gap:14px;align-content:start}
+.pair h3{color:var(--sun)}
+.pair .kind{color:var(--mu)}
+.pair h4{margin:6px 0 0;font:600 .95rem var(--sans);color:var(--ink)}
+.pair ul{margin:0;padding:0;list-style:none}
+.pair ul li{padding:9px 0;border-top:1px solid var(--rule);color:var(--mu)}
+.pair ul li:last-child{border-bottom:1px solid var(--rule)}
+.pair .state{color:var(--mu);font-size:.95rem}
+.pair .state b{color:var(--ink);font-weight:600}
 .boxes .after{margin-top:40px;max-width:52em}
-@media (min-width:900px){.three{grid-template-columns:repeat(3,1fr);gap:40px}}
+@media (min-width:900px){.pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}}
 
 .side .w{display:grid;gap:32px}
 .side .say{display:grid;gap:16px;align-content:center}
@@ -103,7 +103,7 @@
 <section class="sec boxes" id="boxes"><div class="w">
   <h2>The boxes it is made for</h2>
   <p class="lead">Plug it in and the window says which one it is. Here is what each one will need from you.</p>
-  <ul class="three">
+  <ul class="pair">
     <li>
       <h3>Raspberry Pi 4 or 5</h3>
       <p class="kind">Its SD card or a USB drive, in a reader on this computer.</p>
