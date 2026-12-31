@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>SkyCtl Imager: a ready system for the computer at your telescope</title>
-<meta name="claude:search" content="Landing page of SkyCtl Imager, a free open-source tool that writes SkyCtl OS or the plain Nightbase Linux onto a Raspberry Pi's SD card or into a ZWO ASIAIR Plus, reads every byte back, and keeps the factory system of a box in a library of backups. In development and not released yet. Dark, warm product page with serif headings. Astrophotography software website.">
-<meta name="description" content="SkyCtl Imager writes SkyCtl OS or Nightbase onto a Raspberry Pi's SD card or into an ASIAIR Plus, checks every byte, and keeps the factory system in a library. Free and open source. In development, not released yet.">
+<meta name="claude:search" content="Landing page of SkyCtl Imager, a free open-source tool that writes SkyCtl OS or the plain Nightbase Linux onto a Raspberry Pi's SD card or into a ZWO ASIAIR Plus, reads every byte back, and keeps the factory system of a box in a library of backups. A first beta of the command-line tool is out, untested; the window app will follow. Dark, warm product page with serif headings. Astrophotography software website.">
+<meta name="description" content="SkyCtl Imager writes SkyCtl OS or Nightbase onto a Raspberry Pi's SD card or into an ASIAIR Plus, checks every byte, and keeps the factory system in a library. Free and open source. A first beta of the command-line tool is out, untested; the window app will follow.">
 <link rel="canonical" href="https://skyctl.space/imager/">
 <meta property="og:title" content="SkyCtl Imager: a ready system for the computer at your telescope">
-<meta property="og:description" content="Writes SkyCtl OS or Nightbase onto a Raspberry Pi or an ASIAIR Plus, checks every byte, and keeps the factory system in a library. Free and open source. In development, not released yet.">
+<meta property="og:description" content="Writes SkyCtl OS or Nightbase onto a Raspberry Pi or an ASIAIR Plus, checks every byte, and keeps the factory system in a library. Free and open source. A first beta of the command-line tool is out, untested; the window app will follow.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://skyctl.space/imager/">
 <meta property="og:image" content="https://skyctl.space/img/imager-window.jpg">
@@ -95,7 +95,7 @@
     <h1>A ready system for the computer at your telescope</h1>
     <p class="lead">SkyCtl Imager puts SkyCtl OS, or the plain Nightbase Linux under it, on a Raspberry Pi’s SD card or inside an ASIAIR Plus. It reads every byte back before it says done, and keeps the box’s factory system in a library when it can.</p>
     <div class="acts"><a class="btn" href="https://github.com/skyctl-space/skyctl-imager">Source code</a><a class="btn two" href="#get">Status</a></div>
-    <p class="cap">In development and not released yet. Free and open source. The window is planned for the Mac; the command line alone is planned for Linux and Windows too.</p>
+    <p class="cap">A first beta of the command-line tool is out, untested, for Linux, Mac and Windows. The window app will follow, for the Mac first. Free and open source.</p>
   </div>
   <figure><img class="shot" src="../img/imager-window.jpg" srcset="../img/imager-window-720.jpg 720w, ../img/imager-window.jpg 1100w" sizes="(min-width:1200px) 540px, (min-width:900px) 45vw, 94vw" width="1100" height="760" alt="The SkyCtl Imager window, titled Connect your box, with a line at the bottom that says Listening for a box on USB." fetchpriority="high"><figcaption class="cap">The window waits for a box on USB. Shown with test data.</figcaption></figure>
 </div></section>
@@ -144,7 +144,7 @@
 
 <section class="sec sys" id="systems"><div class="w">
   <h2>Two systems</h2>
-  <p class="lead">Both are made for these boxes, and both are open source. Neither is released yet: the first images, for the Raspberry Pi and the ASIAIR Plus (CM4), are in testing.</p>
+  <p class="lead">Both are made for these boxes, and both are open source. Neither has a release yet: the first images, for the Raspberry Pi and the ASIAIR Plus (CM4), are in testing.</p>
   <div class="kinds">
     <div><h3>SkyCtl OS</h3><p>Nightbase with <a href="https://skyctl.app/">SkyCtl</a> on top, ready to start. Open the address the window gives you from your phone, and a short setup asks the few things it needs.</p></div>
     <div><h3>Nightbase</h3><p>A plain Debian for these boxes, with their drivers, a Wi-Fi hotspot and SSH, and nothing else. For people who bring their own software.</p></div>
@@ -169,14 +169,14 @@ skyctl-imager --json detect</code></pre>
 
 <section class="sec get" id="get"><div class="w">
   <div class="say">
-    <h2>Not released yet</h2>
-    <div class="acts"><a class="btn soon" href="https://github.com/skyctl-space/skyctl-imager">Source code</a></div>
-    <p class="mu">SkyCtl Imager is in development and has no release yet, so there is nothing to download. The source code is on GitHub. When there is a first test version, it will be announced here.</p>
+    <h2>First beta, untested</h2>
+    <div class="acts"><a class="btn" href="https://github.com/skyctl-space/skyctl-imager/releases/tag/v0.1.0-beta.1">Download the beta</a><a class="btn soon" href="https://github.com/skyctl-space/skyctl-imager">Source code</a></div>
+    <p class="mu">A first beta of the command-line tool is out. It is untested on real boxes, and the downloads are not signed. The window app will follow. Read the notes on the release page before you write anything: without a backup there is no way back to the factory system.</p>
     <p class="mu">The two systems are developed in the open too: <a href="https://github.com/skyctl-space/skyctl-os">SkyCtl OS</a> and <a href="https://github.com/skyctl-space/nightbase">Nightbase</a>.</p>
   </div>
   <dl>
-    <div><dt>Window</dt><dd>Planned for the Mac. Windows later</dd></div>
-    <div><dt>Command line</dt><dd>Planned for Linux, Mac and Windows</dd></div>
+    <div><dt>Window</dt><dd>To follow: the Mac first, Windows later</dd></div>
+    <div><dt>Command line</dt><dd>First beta for Linux, Mac and Windows, untested</dd></div>
     <div><dt>Boxes</dt><dd>Raspberry Pi 4 and 5 and ASIAIR Plus (CM4), all in testing</dd></div>
     <div><dt>Administrator</dt><dd>It asks for your password once per write, only to open the disk</dd></div>
     <div><dt>Price</dt><dd>None. MIT licence, and you can <a href="https://github.com/sponsors/skyctl-space">sponsor the work</a></dd></div>
